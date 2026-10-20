@@ -1,0 +1,37 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build directories
+build/
+x64/
+x86/
+Debug/
+Release/
+[Dd]ebug/
+[Rr]elease/
+
+# Compiled files
+*.obj
+*.o
+*.pdb
+*.ilk
+*.idb
+*.pch
+*.exe
+*.exp
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
