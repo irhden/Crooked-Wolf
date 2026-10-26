@@ -47,9 +47,6 @@ void Player::attack(Entity& target) {
 
 
 void Player::update(const GameContext& context) {
-   // Обновляем визуальный эффект получения урона:
-   updateDamageFlash(context.dt);
-
    // Выбираем текущую анимацию:
    updateAnimationState();
 

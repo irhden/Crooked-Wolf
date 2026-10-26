@@ -27,6 +27,8 @@ void AnimationSystem::update(float dt) {
 		updateDeath();
 		break;
 	}
+
+	updateFlash();
 }
 
 
@@ -137,6 +139,13 @@ void AnimationSystem::updateDeath() {
 	}
 }
 
+void AnimationSystem::updateFlash() {
+	if (timer >= duration) {
+		sprite.setColor(sf::Color::White);
+		finished = true;
+	}
+}
+
 
 void AnimationSystem::setTexture(const sf::Texture* texture) {
 	// Проверка на наличие текстуры:
@@ -161,4 +170,11 @@ void AnimationSystem::applyFade(float progress) {
 
 void AnimationSystem::applyRotation(float progress) {
 	sprite.setRotation(180.f * progress);
+}
+
+void AnimationSystem::applyFlash() {
+	timer = 0.f;
+	duration = config.flashDuration;
+	finished = false;
+	sprite.setColor(sf::Color::Red);
 }

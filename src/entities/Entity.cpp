@@ -70,6 +70,10 @@ void Entity::updateSpriteScale() {
 	// Берём меньшую сторону текстуры (она будет соответствовать visualSize):
 	float minSize = std::min(bounds.width, bounds.height);
 
+	// Проверка на отриацтельные числа, дабы избежать проблему с некорректным масштабом:
+	if (minSize <= 0.f)
+		return;
+
 	// Рассчитываем базоый масштаб (без искажения пропорций).
 	float scale = visualSize / minSize;
 	baseSpriteScale = sf::Vector2f(scale, scale);
@@ -77,10 +81,10 @@ void Entity::updateSpriteScale() {
 	// Центрируем спрайт относительно текущей текстуры:
 	sprite.setOrigin(bounds.width / 2.f, bounds.height / 2.f);
 
-	std::cout
-		<< "Texture: " << bounds.width << " x " << bounds.height
-		<< " | visualSize: " << visualSize
-		<< " | scale: " << scale << "\n";
+	//std::cout
+	//	<< "Texture: " << bounds.width << " x " << bounds.height
+	//	<< " | visualSize: " << visualSize
+	//	<< " | scale: " << scale << "\n";
 }
 
 
@@ -123,21 +127,8 @@ void Entity::updateSpriteTransform() {
 }
 
 
-void Entity::updateDamageFlash(float dt) {
-	if (damageFlashTimer <= 0.f)
-		return;
-
-	damageFlashTimer -= dt;
-
-	if (damageFlashTimer <= 0.f) {
-		damageFlashTimer = 0.f;
-		sprite.setColor(normalColor);
-	}
-}
-
-
 void Entity::updateAnimationState() {
-	// Если существо мёртвое всегда ставим состояние Death:
+	// Если существо мёртвое, всегда ставим состояние Death:
 	if (!isAlive()) {
 		animation.setState(AnimationState::Death);
 		return;
@@ -146,7 +137,7 @@ void Entity::updateAnimationState() {
 	// Если существо запросило атаку, переключаемся в Attack:
 	if (attackRequested) {
 		animation.setState(AnimationState::Attack);
-		attackRequested = false;			// Запрос обработан.
+		attackRequested = false;			// Переключаем флаг, что запрос атаки обработан.
 		return;
 	}
 
@@ -168,16 +159,17 @@ void Entity::updateAnimationState() {
 
 void Entity::updateAnimationTransform() {
 	updateSpriteTransform();
-	// Collider должен соответствовать итоговому размеру спрайта.
-	updateCollider();
+	updateCollider();			// Collider должен соответствовать итоговому размеру спрайта.
 }
 
 
 void Entity::takeDamage(float valDamage) {
-	health -= valDamage;
+	// Проверяем жив ли чувачок, и значения урона, тк отрицательное значение урона, может восстановить здоровье существа:
+	if (!alive || valDamage <= 0.f)
+		return;
 
-	damageFlashTimer = damageFlashDuration;
-	sprite.setColor(sf::Color::Red);
+	health -= valDamage;
+	animation.applyFlash();
 
 	if (health <= 0.f)
 		alive = false;
@@ -185,10 +177,8 @@ void Entity::takeDamage(float valDamage) {
 
 
 Entity::Entity(const sf::Vector2f position, const EntityConfig& cfg, const AnimationConfig& animation) 
-	: animation(sprite, animation) {
-	// Установка начальной текстуры для объекта:
-	sprite.setTexture(*animation.idleTexture);
-
+	: animation(sprite, animation)
+{
 	// Настройка характеристик для персонажа:
 	damage = cfg.damage;
 	maxHealth = cfg.maxHealth;
@@ -201,31 +191,6 @@ Entity::Entity(const sf::Vector2f position, const EntityConfig& cfg, const Anima
 	updateSpriteTransform();	// Применяем масштабирование.
 	updateCollider();				// Рассчитываем размер коллайдера.
 	setPosition(position);	// Здаём начальнюу позицию для спрайта и коллайдера.
-	
-	//float scale = visualSize / std::min(
-	//	(float)texture.getSize().x,
-	//	(float)texture.getSize().y
-	//);
-	//sprite.setScale(scale, scale);
-	//
-	// Центрируем спрайт:
-	//sf::FloatRect bounds = sprite.getLocalBounds();
-	//sprite.setOrigin(bounds.width / 2.f, bounds.height / 2.f);
-	//
-	// Вычисляем реальный размер спрайта после масштабирования (для коллайдера):
-	//float worldWidth = bounds.width * scale;
-	//float worldHeight = bounds.height * scale;
-	//
-	// Вычисляем радиус для коллайдера и берём большую сторону, чтобы покрыть объект по максимуму:
-	//float radius = std::max(worldWidth, worldHeight);
-	//radius /= 2;
-	//
-	// Немного уменьшаем радиус, чтобы избавиться от пустого пространства у коллизии:
-	//radius *= 0.9f;
-	//
-	// Задаём значения для коллайдера:
-	//collider.setRadius(radius);
-	//collider.setOrigin(radius, radius);
 }
 
 

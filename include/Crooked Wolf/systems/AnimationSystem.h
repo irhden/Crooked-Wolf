@@ -56,6 +56,7 @@ public:
    float getAnimationScale() const;
 
    bool isFinished() const;
+   void applyFlash();
 
 
 private:
@@ -76,6 +77,7 @@ private:
    void updateMove();
    void updateAttack();
    void updateDeath();
+   void updateFlash();
 
    void setTexture(const sf::Texture* texture);
    void applyPulse(float progress);

@@ -27,20 +27,15 @@ protected:
 	sf::CircleShape collider;					// Для обработки коллизии.
 	sf::Sprite sprite;
 	sf::Vector2f baseSpriteScale;				// Базовый масштаб текущей текстуры.
-	sf::Vector2f direction = { 0.f, 0.f };
+	sf::Vector2f direction = { 0.f, 0.f };	// Направление движения.
+	AnimationSystem animation;					// Для Анимаций.
 
 	// Характеристики:
 	float health, maxHealth, speed, damage;
-	float visualSize;
-	bool alive = true;
-	bool attackRequested = false;
+	float visualSize;						// Визуальный размер в игре (для масштабирования текстур).
+	bool alive = true;					// Состояние живучести.
+	bool attackRequested = false;		// Состояние атаки.
 	
-	// Для Анимаций:
-	AnimationSystem animation;
-	float damageFlashTimer = 0.f, damageFlashDuration = 0.15f;
-	sf::Color normalColor = sf::Color::White;
-
-
 
 protected:
 	// Вычисляет длину (модуль) вектора:
@@ -54,8 +49,6 @@ protected:
 
 	// Перемещает позицию для коллизии и спрайта:
 	void move(sf::Vector2f offset);
-
-	void updateDamageFlash(float dt);
 
 	// Пересчитывает базовый масштаб под текущую текстуру:
 	void updateSpriteScale();

@@ -15,7 +15,6 @@ void Sheep::checkRadius(const sf::Vector2f& playerPosition, const float playerRa
 	// вектор от овцы к игроку
 	sf::Vector2f toPlayer = playerPosition - collider.getPosition();
 	float dist = lengthDirection(toPlayer);
-
 	float sheepRadius = collider.getRadius();
 
 	if (dist <= panicRadius + playerRadius) {
@@ -133,7 +132,6 @@ std::string Sheep::getName() {
 
 void Sheep::update(const GameContext& context) {	
 	checkRadius(context.playerPosition, context.playerRadius);
-	updateDamageFlash(context.dt);
 
 	// Выбираем текущую анимацию:
 	updateAnimationState();

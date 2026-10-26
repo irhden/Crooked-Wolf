@@ -386,4 +386,5 @@ GameStats Game::getGameStats() {
    stats.dovaEaten = entityManager.getCountDovaEaten();
    stats.survivalTime = gameTime;
    return stats;
+   // @Lord_NeoColossant
 }
