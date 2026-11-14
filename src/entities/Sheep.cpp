@@ -1,4 +1,5 @@
 #include "Crooked Wolf/entities/Sheep.h"
+//#include <algorithm>
 #include <iostream>		// для отладки
 
 void Sheep::walkMove(const float dt) {
@@ -77,6 +78,54 @@ bool Sheep::hasAttribute(SheepAttribute attribute) const {
 }
 
 
+sf::Vector2f Sheep::chooseDirection(const sf::Vector2f& desired, const GameContext& context) {
+	constexpr int   N = 16;
+	constexpr float TWO_PI = 6.2831853f;
+//	const float radius = collider.getRadius();
+	const float lookAhead = panicRadius * 4.f;      // как далеко «смотрим»
+	const float wallMargin = panicRadius * 3.f;
+	const sf::Vector2f pos = collider.getPosition();
+
+	auto dot = [](sf::Vector2f a, sf::Vector2f b) { return a.x * b.x + a.y * b.y; };
+
+	float bestScore = -1e9f;
+	sf::Vector2f best = direction;
+
+	for (int i = 0; i < N; ++i) {
+		float a = i * TWO_PI / N;
+		sf::Vector2f dir{ std::cos(a), std::sin(a) };
+
+		// 1) Хотим идти туда, куда нужно (-1..1)
+		float score = dot(dir, desired);
+
+		// 2) Штраф за стены: смотрим, куда бы мы попали через lookAhead
+		sf::Vector2f p = pos + dir * lookAhead;
+		float danger = 0.f;
+		danger += std::max(0.f, (panicRadius + wallMargin) - p.x);
+		danger += std::max(0.f, p.x - (context.windowSize.x - panicRadius - wallMargin));
+		danger += std::max(0.f, (panicRadius + wallMargin) - p.y);
+		danger += std::max(0.f, p.y - (context.windowSize.y - panicRadius - wallMargin));
+		score -= (danger / wallMargin) * 2.f;
+
+		// 3) Штраф за других овец на этом пути
+		for (const auto& other : context.sheepPositions) {
+			sf::Vector2f to = other - pos;
+			float d = lengthDirection(to);
+			if (d < 0.001f || d > lookAhead + panicRadius * 2.f) continue;
+			float facing = dot(dir, to / d);                 // >0 — овца на пути
+			if (facing > 0.f)
+				score -= facing * (1.f - d / (lookAhead + panicRadius * 2.f)) * 1.5f;
+		}
+
+		// 4) Инерция: не метаться между равными вариантами
+		score += dot(dir, direction) * 0.3f;
+
+		if (score > bestScore) { bestScore = score; best = dir; }
+	}
+	return best;
+}
+
+
 void Sheep::updateIdle() {
 	if (stateTimer >= stateDuration)
 		setRandomWalk();
@@ -133,15 +182,8 @@ std::string Sheep::getName() {
 void Sheep::update(const GameContext& context) {	
 	checkRadius(context.playerPosition, context.playerRadius);
 
-	// Выбираем текущую анимацию:
-	updateAnimationState();
-
-	// Обновляем саму AnimationSystem:
-	animation.setDirection(direction.x);
-	animation.update(context.dt);
-
-	// Применяем итоговый размер и collider:
-	updateAnimationTransform();
+	// Работа логики анимации и изменение масштаба спрайта под них:
+	updateAnimation(context.dt);
 
 	stateTimer += context.dt;
 	switch (state) {

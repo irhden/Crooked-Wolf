@@ -214,58 +214,10 @@ AnimationConfig Game::createPlayerAnimationConfig() {
 
    // Включение эффектов при движении:
    config.moveEffects = {
-    AnimationConfig::AnimationEffect::Pulse
+      AnimationConfig::AnimationEffect::Pulse
    };
 
    return config;
-}
-
-
-// УБРАТТ
-//AnimationConfig Game::createSheepAnimationConfig() {
-//   AnimationConfig config;
-//
-//   //// Текстуры:
-//   //config.idleTexture = &textures.get("sheep");
-//   //config.moveTexture = &textures.get("sheep");
-//   //config.attackTexture = &textures.get("sheep");
-//   //config.deathTexture = &textures.get("sheep");
-//
-//   //// Включение эффектов при движении:
-//   //config.moveEffects = {
-//   //    AnimationConfig::AnimationEffect::Pulse
-//   //};
-//
-//   //// Включение эффектов при смерти:
-//   //config.deathEffects = {
-//   //    AnimationConfig::AnimationEffect::Rotate,
-//   //    AnimationConfig::AnimationEffect::Fade
-//   //};
-//
-//   return config;
-//}
-
-
-// УБРАТЬ ИЛИ ПЕРЕДЕЛАТЬ:
-sf::Vector2f Game::getScaleFactor() const {
-   sf::Vector2f base(1600.f, 900.f);
-   sf::Vector2f current(window.getSize());
-
-   return {
-       current.x / base.x,
-       current.y / base.y
-   };
-}
-
-
-// УБРАТЬ ИЛИ ПЕРЕДЕЛАТЬ:
-void Game::applyVisualScale() {
-   sf::Vector2f scale = getScaleFactor();
-   std::vector<std::unique_ptr<Entity>>& allEntities = entityManager.getAll();
-
-   for (auto& e : allEntities) {
-   //   e->setVisualScale(scale.x);
-   }
 }
 
 
@@ -277,8 +229,8 @@ void Game::updateGameContext() {
    context.windowSize = window.getSize();       // На случай, если размер окна будет изменён.
 
    // Обновляем данные для системы инверсии:
-//   inversionSystem.update(context.dt);
-//   context.inversion = inversionSystem.getState();
+   inversionSystem.update(context.dt);
+   context.inversion = inversionSystem.getState();
 
    // Для координации Ботов:
    Entity* player = entityManager.getByType(EntityType::Player);

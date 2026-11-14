@@ -150,7 +150,7 @@ void AnimationSystem::updateFlash() {
 void AnimationSystem::setTexture(const sf::Texture* texture) {
 	// Проверка на наличие текстуры:
 	if (texture)
-		sprite.setTexture(*texture);
+		sprite.setTexture(*texture, true); 
 }
 
 

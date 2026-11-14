@@ -151,7 +151,7 @@ std::vector<SheepAttribute> SheepSpawner::getRandomAttributes(SheepType type, co
    }
 
    // Аттрибут Fast:
-   int fastChance = 5 + int(difficulty) * 3;
+   int fastChance = 5 + int(difficulty) * 4;
    if (rand() % 100 < fastChance)
       attributes.push_back(SheepAttribute::Fast);
 
@@ -180,19 +180,21 @@ void SheepSpawner::applyAttributes(EntityConfig& entityConfig, SheepConfig& shee
       case SheepAttribute::Tank:
          entityConfig.visualSize *= 1.7f;
          entityConfig.maxHealth *= 2;
-         entityConfig.speed *= 0.7f;
-         sheepConfig.runSpeed *= 0.7f;
+         entityConfig.speed *= 1.07f;
+         sheepConfig.runSpeed *= 1.07f;
+         sheepConfig.panicRadius *= 1.5f;
          std::cout << " Tank";
          break;
       case SheepAttribute::Small:
          entityConfig.visualSize *= 0.7f;
          entityConfig.maxHealth *= 0.7f;
+         sheepConfig.panicRadius *= 0.7f;
          std::cout << " Small";
          break;
       case SheepAttribute::Fast:
          entityConfig.speed *= 2;
          sheepConfig.runSpeed *= 2;
-         sheepConfig.panicRadius *= 0.7f;
+         sheepConfig.panicRadius *= 1.07f;
          std::cout << " Fast";
          break;
       case SheepAttribute::Angry:
@@ -237,13 +239,13 @@ void SheepSpawner::update(EntityManager& entities, GameContext& context) {
    // Основные характеристики (по умолчанию):
    EntityConfig cfg;
    cfg.visualSize = 150.f;
-   cfg.damage = 10.f;
+   cfg.damage = 10.f + (1 * context.difficultyMult);
    cfg.maxHealth = getRandomHP(context.difficultyMult);      // Получаем случайное значение здоровья.
 
    // Основные характеристики для овцы:
    SheepConfig cfgsheep;
    cfgsheep.panicRadius = 3.5f;
-   cfgsheep.runSpeed = 285.f;
+   cfgsheep.runSpeed = 285.f + (1 * context.difficultyMult);
    cfgsheep.type = type;
 
    // Параметры (аттрибуты) для овцы определённого типа:

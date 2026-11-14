@@ -14,14 +14,14 @@
 #include "Crooked Wolf/ui/PauseOverlay.h"
 #include "Crooked Wolf/ui/DeathScreen.h"
 
-//struct AppSettings {
-//   float masterVolume = 1.0f;
-//   float musicVolume = 0.8f;
-//   float sfxVolume = 1.0f;
-//
-//   sf::Vector2u resolution = { 1600, 900 };
-//   bool fullscreen = false;
-//};
+struct AppSettings {
+   float masterVolume = 1.0f;
+   float musicVolume = 0.8f;
+   float sfxVolume = 1.0f;
+
+   sf::Vector2u resolution = { 1600, 900 };
+   bool fullscreen = false;
+};
 
 
 enum class GameState {
@@ -89,11 +89,6 @@ private:
    void initEntities();
    EntityConfig createPlayerConfig();
    AnimationConfig createPlayerAnimationConfig();
-   AnimationConfig createSheepAnimationConfig();
-
-   // Масштабирование и адаптивность под разрешение экрана.
-   sf::Vector2f getScaleFactor() const;
-   void applyVisualScale();
 
    void updateGameContext();
    void updateEntities();   
@@ -112,14 +107,13 @@ private:
 [] Атака у овец
 [] Атака у Игрока (по нажатию)
 [] Исправить ИИ у овец
-[] Вынести анимацию получения урона из Entity в Animation
+[X] Вынести анимацию получения урона из Entity в Animation
 [] Система Анимации
-   [] Обработка направления
+   [X] Обработка направления
    [] Обработка состояния объекта
    [] Проигрывание анимаций
-   [] Вынести animation.setState() из entity.update()
+   [X] Вынести animation.setState() из entity.update()
 [] Полировка
-[X] Сборка через CMake
 
 * Потом:
 [] Система Анимаций (Загрузка атласа, нарезка фреймов, проигрыватель, обработка направления)

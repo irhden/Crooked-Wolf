@@ -14,10 +14,6 @@ void Player::satietyUpdate(const float dt) {
    }
 
    satiety -= (dt * 0.8f);    // Умножение на 0.Nf нужно чтобы Сытость не убывала слишком быстро.
-
-   // (ОТЛАДКА) Для проверки экрана смерти:
-   //satiety -= 80;
-   //health -= 95;
 }
 
 
@@ -47,15 +43,8 @@ void Player::attack(Entity& target) {
 
 
 void Player::update(const GameContext& context) {
-   // Выбираем текущую анимацию:
-   updateAnimationState();
-
-   // Обновляем саму AnimationSystem:
-   animation.setDirection(direction.x);
-   animation.update(context.dt);
-
-   // Применяем итоговый размер и collider:
-   updateAnimationTransform();
+   // Работа логики анимации и изменение масштаба спрайта под них:
+   updateAnimation(context.dt);
 
    // Обновляем игровой таймер атаки:
    attackTimer += context.dt;

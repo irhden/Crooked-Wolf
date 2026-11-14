@@ -130,13 +130,15 @@ void Entity::updateSpriteTransform() {
 void Entity::updateAnimationState() {
 	// Если существо мёртвое, всегда ставим состояние Death:
 	if (!isAlive()) {
-		animation.setState(AnimationState::Death);
+		if (animation.setState(AnimationState::Death))
+			updateSpriteScale();
 		return;
 	}
 
 	// Если существо запросило атаку, переключаемся в Attack:
 	if (attackRequested) {
-		animation.setState(AnimationState::Attack);
+		if (animation.setState(AnimationState::Attack))
+			updateSpriteScale();
 		attackRequested = false;			// Переключаем флаг, что запрос атаки обработан.
 		return;
 	}
@@ -157,7 +159,12 @@ void Entity::updateAnimationState() {
 }
 
 
-void Entity::updateAnimationTransform() {
+void Entity::updateAnimation(float dt) {
+	updateAnimationState();
+	animation.setDirection(direction.x);
+	animation.update(dt);
+
+	// Обновляем масштаб спрайта в зависимости от анимации, а после подгоняем под него машстаб коллайдера:
 	updateSpriteTransform();
 	updateCollider();			// Collider должен соответствовать итоговому размеру спрайта.
 }

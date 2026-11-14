@@ -62,8 +62,8 @@ protected:
 	// Выбирает состояние анимации:
 	void updateAnimationState();
 
-	// Обновляет положение, масштаб и collider спрайта:
-	void updateAnimationTransform();
+	// Обновляет состояние анимации, положение, масштаб и collider спрайта:
+	void updateAnimation(float dt);
 
 private:
 	void _renderCollider(sf::RenderWindow& window) const;

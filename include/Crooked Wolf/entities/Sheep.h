@@ -39,10 +39,9 @@ class Sheep : public Entity {
 protected:
 	// Основные характеристики:
 	float speedRun, panicRadius;
-//	sf::Vector2f direction = { 0.f, 0.f };
 	std::string name;				// Имя овечки (просто для души, НИГДЕ в логике НЕ используется).
 
-	// {
+	// Сделать удобную машину состояний как в AnimationSystem {
 	// Машина состояний:
 	enum States {
 		IDLE,
@@ -88,6 +87,9 @@ protected:
 
 	// Логика избегания стен:
 	sf::Vector2f avoidWalls(const sf::Vector2u& windowSize);
+
+	// Система выбора наилучшего направления движения:
+	sf::Vector2f chooseDirection(const sf::Vector2f& desired, const GameContext& context);
 	
 	void updateIdle();
 
