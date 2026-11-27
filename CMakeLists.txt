@@ -57,10 +57,12 @@ add_executable(CrookedWolf
     src/Systems/SheepSpawner.cpp
     src/Systems/TextureManager.cpp
 
-    src/UI/DeathScreen.cpp
+    src/ui/GameOverOverlay.cpp
     src/UI/HUD.cpp
     src/UI/PauseOverlay.cpp
     src/UI/ProgressBar.cpp
+    src/UI/Overlay.cpp
+    src/UI/Button.cpp
 )
 
 # Добавляем каталоги, в которых компилятор будет искать заголовки.

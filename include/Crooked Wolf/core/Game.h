@@ -12,7 +12,7 @@
 // UI:
 #include "Crooked Wolf/ui/HUD.h"
 #include "Crooked Wolf/ui/PauseOverlay.h"
-#include "Crooked Wolf/ui/DeathScreen.h"
+#include "Crooked Wolf/ui/GameOverOverlay.h"
 
 struct AppSettings {
    float masterVolume = 1.0f;
@@ -36,12 +36,12 @@ public:
    Game();
    void run();
 
-
 private:
    float gameTime = 0.f;
    int windowSizeX = 1600, windowSizeY = 800;   // Захардкоженные размеры окна, тк у меня не получается в адаптивность.
    sf::RenderWindow window;
    sf::Clock clock;
+   sf::Font font;
 
    // Данные кадра (прослойка между классами, дабы избежать ненужных указателей и зависимостей):
    GameContext context;
@@ -59,7 +59,7 @@ private:
    sf::Sprite background;
    HUD hud;
    PauseOverlay pauseMenu;
-   DeathScreen deathScreen;
+   GameOverOverlay gameOverMenu;
 
 
 private:
@@ -84,6 +84,7 @@ private:
 
    // Загрузка текстур, шрифтов и звуков.
    void loadAssets();
+   static sf::Font loadFont(const std::string& path);
 
    // Инициализация существ на карте (включая Игрока).
    void initEntities();
@@ -103,21 +104,12 @@ private:
    void togglePause();
    GameStats getGameStats();
 };
+
 /*
 [] Атака у овец
 [] Атака у Игрока (по нажатию)
 [] Исправить ИИ у овец
-[X] Вынести анимацию получения урона из Entity в Animation
 [] Система Анимации
-   [X] Обработка направления
    [] Обработка состояния объекта
    [] Проигрывание анимаций
-   [X] Вынести animation.setState() из entity.update()
-[] Полировка
-
-* Потом:
-[] Система Анимаций (Загрузка атласа, нарезка фреймов, проигрыватель, обработка направления)
-[] Panic (простая версия: Если у другой овцы которая входит в радиус паники состояние = Паника, значит тоже бежим)
-[] Sound system
 */
-

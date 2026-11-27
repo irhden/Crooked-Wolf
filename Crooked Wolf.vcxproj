@@ -168,7 +168,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AnimationSystem.h" />
-    <ClInclude Include="DeathScreen.h" />
+    <ClInclude Include="GameOverOverlay.h" />
     <ClInclude Include="Entity.h" />
     <ClInclude Include="EntityManager.h" />
     <ClInclude Include="Game.h" />

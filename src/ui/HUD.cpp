@@ -3,9 +3,9 @@
 #include <sstream>
 #include <iomanip>
 
-HUD::HUD() {
+HUD::HUD(const sf::Font& font) {
    setupBars();
-   setupText();
+   setupText(font);
    setupInversionIndicator();   // Индикатор инверсии.
 }
 
@@ -57,9 +57,9 @@ void HUD::render(sf::RenderWindow& window) {
 }
 
 
-bool HUD::loadFont(const std::string& path) {
-   return font.loadFromFile("assets/fonts/" + path);
-}
+//bool HUD::loadFont(const std::string& path) {
+//   return font.loadFromFile("assets/fonts/" + path);
+//}
 
 
 std::string HUD::formatTime(float timeSeconds) {
@@ -90,7 +90,7 @@ void HUD::setupBars() {
 }
 
 
-void HUD::setupText() {
+void HUD::setupText(const sf::Font& font) {
    // Размер шрифта:
    int characterSize = 16, timeCharacterSize = 28;
 

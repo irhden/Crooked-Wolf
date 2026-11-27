@@ -10,10 +10,14 @@
 
 Game::Game() : 
    window(sf::VideoMode(windowSizeX, windowSizeY), "Crooked Wolf", sf::Style::Close),
-   pauseMenu(window), sheepSpawner(textures), deathScreen(window) 
+   sheepSpawner(textures),
+   font(loadFont("OpenSans-Medium.ttf")),
+   hud(font),
+   pauseMenu(window, font),
+   gameOverMenu(window, font)
 {
    srand(int(time(nullptr)));   
-   loadAssets();
+   loadAssets();  // Загрузка текстур и шрифтов.
    initEntities();
 }
 
@@ -62,7 +66,7 @@ void Game::handleStateEvent(const sf::Event& event) {
       pauseMenu.handleEvent(event);
       break;
    case GameState::GameOver:
-      deathScreen.handleEvent(event);
+      gameOverMenu.handleEvent(event);
       break;
    }
 }
@@ -98,7 +102,7 @@ void Game::render() {
       pauseMenu.render(window);
       break;
    case GameState::GameOver:
-      deathScreen.render(window);
+      gameOverMenu.render(window);
       break;
    }
 
@@ -107,9 +111,6 @@ void Game::render() {
 
 
 void Game::restartGame() {
-   // Обнуляем статистику
-//   stats = GameStats{};
-
    // Сбрасываем игровое время
    gameTime = 0.f;
 
@@ -130,7 +131,7 @@ void Game::restartGame() {
    initEntities();
 
    // Сбрасываем меню смерти
-   deathScreen.reset();
+   gameOverMenu.reset();
 
    // Возвращаемся в игру
    state = GameState::Playing;
@@ -169,13 +170,25 @@ void Game::loadAssets() {
    );
 
    // Загрузка шрифтов:
-   hud.loadFont("OpenSans-Medium.ttf");
-   pauseMenu.loadFont("OpenSans-Medium.ttf");
-   deathScreen.loadFont("OpenSans-Medium.ttf");
+//   hud.loadFont("OpenSans-Medium.ttf");
+//   pauseMenu.loadFont("OpenSans-Medium.ttf");
+//   gameOverMenu.loadFont("OpenSans-Medium.ttf");
 }
 
 
+sf::Font Game::loadFont(const std::string& path) {
+   sf::Font f;
+   std::string fullPath = "assets/fonts/" + path;
+
+   if (!f.loadFromFile(fullPath)) {
+      throw std::runtime_error("Failed to load font: " + fullPath);
+   }
+
+   return f;
+}
+
 void Game::initEntities() {
+   // Чуть позже перенесу:
    EntityConfig playerConfig = createPlayerConfig();
    AnimationConfig playerAnimationCfg = createPlayerAnimationConfig();
 
@@ -293,15 +306,15 @@ void Game::updatePaused() {
 
 
 void Game::updateGameOver() {
-   deathScreen.update();
+   gameOverMenu.update();
 
    // Если была нажата кнопка Рестарт в меню Проигрыша, тогда презапускаем игру:
-   if (deathScreen.wantsRestart()) {
+   if (gameOverMenu.wantsRestart()) {
       restartGame();
    }
 
    // Если была нажата кнопка Выйти в меню Проигрыша, тогда закрываем окно:
-   if (deathScreen.wantsExit()) {
+   if (gameOverMenu.wantsExit()) {
       window.close();
    }
 }
@@ -313,7 +326,7 @@ void Game::checkGameOver() {
    // Проверяем состояние Игрока, и если он мёртв, то собираем статистику за игру + меняем состояние игры:
    if (!(player && player->isAlive())) {
       state = GameState::GameOver;
-      deathScreen.setStats(getGameStats());
+      gameOverMenu.setStats(getGameStats());
    }
 }
 

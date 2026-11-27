@@ -123,7 +123,7 @@
     <ClInclude Include="GameStats.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="DeathScreen.h">
+    <ClInclude Include="GameOverOverlay.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="PlayerInput.h">

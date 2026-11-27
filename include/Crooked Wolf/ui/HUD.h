@@ -7,20 +7,16 @@ class Player;  // Прединициализация, чтобы избежать подключения лишней библиотек
 // HUD - отвечает за отображение интерфейса во время игрового процесса.
 class HUD {
 public:
-   HUD();
+   HUD(const sf::Font& font);
 
    void update(const Player& player, const InversionState& inversionState, float gameTime);
 
    void render(sf::RenderWindow& window);
-   
-   bool loadFont(const std::string& path);
-
 
 private:
    ProgressBar healthBar, satietyBar;
 
    // Текст
-   sf::Font font;
    sf::Text healthText, satietyText, timeText;
 
    // Индикаторы (стрелки состояния) инверсии:
@@ -34,7 +30,7 @@ private:
    void setupBars();
 
    // Настройка и подготовка текста.
-   void setupText();
+   void setupText(const sf::Font& font);
 
    // Настройка и подготовка индикатора инверсии.
    void setupInversionIndicator();

@@ -1,32 +1,14 @@
 #pragma once
-#include <SFML/Graphics.hpp>
+#include "Crooked Wolf/ui/Overlay.h"
 
-class PauseOverlay
-{
+class PauseOverlay : public Overlay {
 public:
-   PauseOverlay(sf::RenderWindow& window);
+   PauseOverlay(sf::RenderWindow& window, const sf::Font& font);
 
-   void handleEvent(const sf::Event& event);
-   void update();
-   void render(sf::RenderWindow& window);
-
-   bool loadFont(const std::string& path);
-
-   bool wantsContinue() const;
-   bool wantsExit() const;
-   void reset();
+   bool wantsContinue();
+   bool wantsExit();
 
 private:
-   // UI
-   sf::RectangleShape overlay;
-   sf::Font font;
-   sf::Text title;
-   sf::Text btnContinue;
-   sf::Text btnExit;
-   sf::RenderWindow& m_window;
-
-   bool m_continue = false;
-   bool m_exit = false;
-
-   void updateButton(sf::Text& button, const sf::Vector2f& mouse);
+   int btnContinue = 0;    // Хранит номер индекса в векторе Buttons, указывающий на кнопку "Continue".
+   int btnExit = 0;        // Хранит номер индекса в векторе Buttons, указывающий на кнопку "Exit".
 };
