@@ -44,5 +44,9 @@ public:
    // Возвращает количество съеденных овец типа Дова:
    int getCountDovaEaten() const;
 
+   // Сброс статистики о съеденных овец:
    void clear();
+
+   // Отладочная отрисовка:
+   void renderDebug(sf::RenderWindow& window);
 };

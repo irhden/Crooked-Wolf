@@ -85,7 +85,7 @@ void Player::applyCollisionPushback(const Entity& other) {
    sf::Vector2f direction = collider.getPosition() - other.getPosition();
 
    // Нормализуем направление:
-   direction = normalizeDirection(direction);
+   direction = math::normalizeVector(direction);
 
    // Немного отталкиваем Player:
    move(direction * 0.5f); // Сила отталкивания.

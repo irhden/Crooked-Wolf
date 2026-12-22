@@ -4,17 +4,6 @@
 #include <iostream>  // Для отладки и вывода в консоль.
 
 
-float Entity::lengthDirection(sf::Vector2f v) { return std::sqrt(v.x * v.x + v.y * v.y); }
-
-
-sf::Vector2f Entity::normalizeDirection(sf::Vector2f v) {
-	float length = lengthDirection(v);
-	// Нормализуем вектор только, когда есть движение:
-	if (length == 0) return { 0.f, 0.f };
-	return v / length;
-}
-
-
 void Entity::setPosition(const sf::Vector2f position) {
 	collider.setPosition(position);
 	sprite.setPosition(position);
@@ -28,39 +17,6 @@ void Entity::move(sf::Vector2f offset) {
 
 
 float Entity::getColliderRadius() const { return collider.getRadius(); }
-
-
-void Entity::_renderCollider(sf::RenderWindow& window) const {
-	//// Отрисовка коллайдера:
-	sf::CircleShape circle;
-	circle.setRadius(collider.getRadius());
-
-	circle.setFillColor(sf::Color::Transparent);
-	circle.setOutlineColor(sf::Color::Blue);
-	circle.setOutlineThickness(1.0f);
-
-	sf::Vector2f characterCenter = sprite.getPosition();
-	circle.setPosition(characterCenter.x - collider.getRadius(), characterCenter.y - collider.getRadius());
-
-	window.draw(circle);
-}
-
-
-void Entity::_renderRadius(sf::RenderWindow& window) const {
-	// Отрисовка радиуса (паники * 3,5):
-	float panicRadius = collider.getRadius() * 3.5f;
-	sf::CircleShape circle;
-	circle.setRadius(panicRadius);
-
-	circle.setFillColor(sf::Color::Transparent);
-	circle.setOutlineColor(sf::Color::Red);
-	circle.setOutlineThickness(1.0f);
-
-	sf::Vector2f characterCenter = sprite.getPosition();
-	circle.setPosition(characterCenter.x - panicRadius, characterCenter.y - panicRadius);
-
-	window.draw(circle);
-}
 
 
 void Entity::updateSpriteScale() {
@@ -80,11 +36,6 @@ void Entity::updateSpriteScale() {
 
 	// Центрируем спрайт относительно текущей текстуры:
 	sprite.setOrigin(bounds.width / 2.f, bounds.height / 2.f);
-
-	//std::cout
-	//	<< "Texture: " << bounds.width << " x " << bounds.height
-	//	<< " | visualSize: " << visualSize
-	//	<< " | scale: " << scale << "\n";
 }
 
 
@@ -170,6 +121,17 @@ void Entity::updateAnimation(float dt) {
 }
 
 
+void Entity::_drawDebugCircle(sf::RenderTarget& target, float radius, sf::Color color) const {
+	sf::CircleShape circle(radius);
+	circle.setOrigin(radius, radius);
+	circle.setPosition(collider.getPosition());
+	circle.setFillColor(sf::Color::Transparent);
+	circle.setOutlineColor(color);
+	circle.setOutlineThickness(1.f);
+	target.draw(circle);
+}
+
+
 void Entity::takeDamage(float valDamage) {
 	// Проверяем жив ли чувачок, и значения урона, тк отрицательное значение урона, может восстановить здоровье существа:
 	if (!alive || valDamage <= 0.f)
@@ -203,10 +165,6 @@ Entity::Entity(const sf::Vector2f position, const EntityConfig& cfg, const Anima
 
 void Entity::render(sf::RenderWindow& window) const{
 	window.draw(sprite);
-
-/////// Debug render:
-	//_renderCollider(window);
-	//_renderRadius(window);
 }
 
 
@@ -240,6 +198,12 @@ sf::FloatRect Entity::getBounds() const {	return collider.getGlobalBounds();	}
 
 
 float Entity::getMaxHealth() const { return maxHealth; }
+
+
+void Entity::_drawDebug(sf::RenderTarget& target) const {
+	// Отрисовка коллайдера:
+	_drawDebugCircle(target, collider.getRadius(), sf::Color::Green);
+}
 
 
 float Entity::getHealth() const { return health; }

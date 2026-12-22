@@ -42,9 +42,11 @@ private:
    sf::RenderWindow window;
    sf::Clock clock;
    sf::Font font;
+   bool _isDebug = false;      // Включает отладочную информацию.
 
    // Данные кадра (прослойка между классами, дабы избежать ненужных указателей и зависимостей):
    GameContext context;
+
    // Systems:
    GameState state = GameState::Playing;
    InversionSystem inversionSystem;
@@ -105,10 +107,9 @@ private:
    GameStats getGameStats();
 };
 
-/*
+/* В планах:
 [] Атака у овец
 [] Атака у Игрока (по нажатию)
-[] Исправить ИИ у овец
 [] Система Анимации
    [] Обработка состояния объекта
    [] Проигрывание анимаций

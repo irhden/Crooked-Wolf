@@ -2,6 +2,7 @@
 #include <SFML/Graphics.hpp>
 #include "Crooked Wolf/core/GameContext.h"
 #include "Crooked Wolf/systems/AnimationSystem.h"
+#include "Crooked Wolf/core/MathUtils.h"
 
 /*
 * Базовый класс для всех сущностей в игре, хранит в себе самые важные функции и параметры,
@@ -38,12 +39,6 @@ protected:
 	
 
 protected:
-	// Вычисляет длину (модуль) вектора:
-	static float lengthDirection(sf::Vector2f v);
-
-	// Нормализация вектора, чтобы скорость по диагонали не была больше:
-	static sf::Vector2f normalizeDirection(sf::Vector2f v);
-
 	// Устанавливает позицию для коллизии и спрайта:
 	void setPosition(const sf::Vector2f position);
 
@@ -65,9 +60,7 @@ protected:
 	// Обновляет состояние анимации, положение, масштаб и collider спрайта:
 	void updateAnimation(float dt);
 
-private:
-	void _renderCollider(sf::RenderWindow& window) const;
-	void _renderRadius(sf::RenderWindow& window) const;
+	void _drawDebugCircle(sf::RenderTarget& target, float radius, sf::Color color) const;
 
 
 public:
@@ -116,4 +109,7 @@ public:
 
 	// Возвращает максимальное здоровье:
 	float getMaxHealth() const;
+
+	// Отладочная отрисовка (по умолчанию рисует коллайдер):
+	virtual void _drawDebug(sf::RenderTarget& target) const;
 };

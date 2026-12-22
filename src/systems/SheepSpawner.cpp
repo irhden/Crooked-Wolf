@@ -32,7 +32,7 @@ sf::Vector2f SheepSpawner::getSpawnPosition(const sf::Vector2u& windowSize) {
    //return { x, y };
 
    // Для прототипа:
-   float margin = 5.f; // чтобы не у самой границы
+   float margin = 2.f; // Чтобы не у самой границы.
    float x = margin + rand() % (int)(windowSize.x - 2 * margin);
    float y = margin + rand() % (int)(windowSize.y - 2 * margin);
    return { x, y };
@@ -49,7 +49,7 @@ int SheepSpawner::getRandomHP(const float difficultyMult) {
 
 
 void SheepSpawner::adjustDifficulty(const float difficultyMult) {
-   maxSheep = (7 / difficultyMult);
+   maxSheep = (MAX_SHEEP / difficultyMult);
    spawnInterval = (3.f * difficultyMult);
 }
 
@@ -137,7 +137,6 @@ SheepType SheepSpawner::getRandomType(const float difficultyMult) {
 }
 
 
-// Почистить функцию:
 std::vector<SheepAttribute> SheepSpawner::getRandomAttributes(SheepType type, const float difficulty) {
    std::vector<SheepAttribute> attributes;   // Текущие аттрибуты которые получит овца.
 
@@ -172,39 +171,37 @@ std::vector<SheepAttribute> SheepSpawner::getRandomAttributes(SheepType type, co
 }
 
 
-// Почистить функцию:
 void SheepSpawner::applyAttributes(EntityConfig& entityConfig, SheepConfig& sheepConfig, const std::vector<SheepAttribute>& attributes) {
-   std::cout << "[sheepspawner]: This sheep has: ";
+//   std::cout << "[sheepspawner]: This sheep has: ";
    for (SheepAttribute attribute : attributes) {
       switch (attribute) {
       case SheepAttribute::Tank:
-         entityConfig.visualSize *= 1.7f;
+         entityConfig.visualSize *= 1.5f;
          entityConfig.maxHealth *= 2;
          entityConfig.speed *= 1.07f;
          sheepConfig.runSpeed *= 1.07f;
-         sheepConfig.panicRadius *= 1.5f;
-         std::cout << " Tank";
+//         std::cout << " Tank";
          break;
       case SheepAttribute::Small:
          entityConfig.visualSize *= 0.7f;
          entityConfig.maxHealth *= 0.7f;
-         sheepConfig.panicRadius *= 0.7f;
-         std::cout << " Small";
+         sheepConfig.panicRadiusK *= 0.7f;
+//         std::cout << " Small";
          break;
       case SheepAttribute::Fast:
          entityConfig.speed *= 2;
          sheepConfig.runSpeed *= 2;
-         sheepConfig.panicRadius *= 1.07f;
-         std::cout << " Fast";
+         sheepConfig.panicRadiusK *= 1.07f;
+//         std::cout << " Fast";
          break;
       case SheepAttribute::Angry:
          entityConfig.damage *= 1.5f;
-         sheepConfig.panicRadius *= 1.5f;
-         std::cout << " Angry";
+         sheepConfig.panicRadiusK *= 1.5f;
+//         std::cout << " Angry";
          break;
       }
    }
-   std::cout << ".\n\n";
+//   std::cout << ".\n\n";
 }
 
 
@@ -213,7 +210,6 @@ SheepSpawner::SheepSpawner(TextureManager& textures)
 {}
 
 
-// Почистить функцию:
 void SheepSpawner::update(EntityManager& entities, GameContext& context) {
    spawnTimer += context.dt;
    adjustDifficulty(context.difficultyMult);
@@ -225,7 +221,7 @@ void SheepSpawner::update(EntityManager& entities, GameContext& context) {
    // Обнуляем таймер спавна и считаем сколько сейчас есть овец на карте:
    spawnTimer = 0.f;    // Обнуляем таймер спавна.
    int currentSheepCount = entities.countByType(EntityType::Sheep);
-
+     
    // Проверяем кол-во овец на лимит для спавна:
    if (currentSheepCount > maxSheep)
       return;
@@ -244,7 +240,7 @@ void SheepSpawner::update(EntityManager& entities, GameContext& context) {
 
    // Основные характеристики для овцы:
    SheepConfig cfgsheep;
-   cfgsheep.panicRadius = 3.5f;
+   cfgsheep.panicRadiusK = 3.5f;
    cfgsheep.runSpeed = 285.f + (1 * context.difficultyMult);
    cfgsheep.type = type;
 

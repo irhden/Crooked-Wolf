@@ -74,6 +74,13 @@ void EntityManager::clear() {
 }
 
 
+void EntityManager::renderDebug(sf::RenderWindow& window) {
+   for (auto& e : entities) {
+      e->_drawDebug(window);
+   }
+}
+
+
 std::vector<std::unique_ptr<Entity>>& EntityManager::getAll() {
    return entities;
 }

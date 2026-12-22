@@ -49,6 +49,7 @@ add_executable(CrookedWolf
     src/Entities/Player.cpp
     src/Entities/Sheep.cpp
     src/Entities/SheepNormal.cpp
+    src/entities/SheepSteering.cpp
 
     src/Systems/AnimationSystem.cpp
     src/Systems/EntityManager.cpp

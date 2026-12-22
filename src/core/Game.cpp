@@ -88,12 +88,18 @@ void Game::update() {
 
 
 void Game::render() {
-   window.clear();      // Очистка кадра.
+   window.clear();
 
    // Рендер (Отрисовка):
    window.draw(background);         // Отрисовка фона.
    entityManager.render(window);    // Отрисовка всех существ.
 
+   // Отладочная отрисовка:
+   if (_isDebug) {
+      entityManager.renderDebug(window);
+   }
+
+   // Отрисовка интерфейса под состояние игры:
    switch (state) {
    case GameState::Playing:
       hud.render(window);
@@ -140,7 +146,6 @@ void Game::restartGame() {
 
 ///////  ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ:    ///////  
 
-
 void Game::loadAssets() {
    // Загрузка текстур Фона:
    textures.load("background", "background.png");    // Фон.
@@ -168,11 +173,6 @@ void Game::loadAssets() {
       (float)windowSizeX / textureSize.x,
       (float)windowSizeY / textureSize.y
    );
-
-   // Загрузка шрифтов:
-//   hud.loadFont("OpenSans-Medium.ttf");
-//   pauseMenu.loadFont("OpenSans-Medium.ttf");
-//   gameOverMenu.loadFont("OpenSans-Medium.ttf");
 }
 
 
@@ -186,6 +186,7 @@ sf::Font Game::loadFont(const std::string& path) {
 
    return f;
 }
+
 
 void Game::initEntities() {
    // Чуть позже перенесу:
@@ -208,7 +209,7 @@ EntityConfig Game::createPlayerConfig() {
    EntityConfig playerConfig;
 
    playerConfig.maxHealth = 100.f;
-   playerConfig.speed = 300.f;
+   playerConfig.speed = 350.f;
    playerConfig.damage = 5.f;
    playerConfig.visualSize = 200.f;
 
@@ -249,6 +250,16 @@ void Game::updateGameContext() {
    Entity* player = entityManager.getByType(EntityType::Player);
    context.playerPosition = player->getPosition();
    context.playerRadius = player->getColliderRadius();
+
+   // Список позиций пересобираем каждый кадр (дабы избежать дубликатов и неактуальные данные):
+   context.sheepPositions.clear();
+
+   // Получаем текущее расположение каждой овцы, для логики обхода (дабы овцы обходили друг друга):
+   for (auto& e : entityManager.getAll()) {
+      if (e->getEntityType() == EntityType::Sheep) {
+         context.sheepPositions.push_back(e->getPosition());
+      }
+   }
 }
 
 

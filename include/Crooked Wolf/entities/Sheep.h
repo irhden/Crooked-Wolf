@@ -1,6 +1,8 @@
 #pragma once
-#include "Crooked Wolf/entities/Entity.h"
 #include <vector>
+#include <string>
+#include "Crooked Wolf/entities/Entity.h"
+#include "Crooked Wolf/entities/SheepSteering.h"
 
 enum class SheepType {
 	Normal,
@@ -11,7 +13,6 @@ enum class SheepType {
 	Shadow
 };
 
-
 enum class SheepAttribute {
 	Tank,		// Большая и медленная.
 	Small,
@@ -19,12 +20,12 @@ enum class SheepAttribute {
 	Angry
 };
 
-
 struct SheepConfig {
-	float runSpeed = 285.f, panicRadius = 3.5f;
-
+	float runSpeed = 285.f, panicRadiusK = 3.5f;
+	float activeEndK = 2.5f;						// На каком расстоянии овца успокаивается.
 	SheepType type = SheepType::Normal;
 	std::vector<SheepAttribute> attributes;
+	SteeringParams steering;						// Настройки для рулевого направления.
 };
 
 
@@ -38,11 +39,14 @@ struct SheepConfig {
 class Sheep : public Entity {
 protected:
 	// Основные характеристики:
-	float speedRun, panicRadius;
-	std::string name;				// Имя овечки (просто для души, НИГДЕ в логике НЕ используется).
+	float speedRun;							 // Скорость бега.
+	float panicRadius;						 // Радиус, в который если войдёт игрок, овца переходит в состояние ACTIVE.
+	float activeEndK;							 // Моножитнль для расстояния, при котором овцы выходят из состояния ACTIVE.
+	std::string name;							 // Имя овечки (просто для души, НИГДЕ в логике НЕ используется).
+	sf::Vector2f desiredDir{ 0.f, 0.f }; // Желаемое направление для побега (но без учёта стен и других овец).
 
 	// Сделать удобную машину состояний как в AnimationSystem {
-	// Машина состояний:
+	// Машина состояний (мб (скорее всего (наверняка)) перенести в Entity):
 	enum States {
 		IDLE,
 		WALK,
@@ -53,11 +57,13 @@ protected:
 	States state = States::IDLE;
 	float stateTimer = 0.f;		// Таймер текущего состояния.
 	float stateDuration = 0.f;	// Длительность текущего состояния.
-	// }
+	// } (всё что сверху перенести в машину состояний как в AnimationSystem).
 
 	// Тип овцы и её модификаторы:
 	SheepType type;
 	std::vector<SheepAttribute> attributes;	// Вектор модификаторов, тк их может быть несколько.
+	bool isAngry;										// Флаг аттрибута Angry (чтобы не проходиться по вектору Аттрибутов каждый раз).
+	SheepSteering steering;							// Рулевое управление: выбирает направление бега.
 
 
 protected:
@@ -79,23 +85,26 @@ protected:
 	// Возвращает текущий тип класса из списка Type в Entity:
 	EntityType getEntityType() const override;
 
+	// Случайно выбирает имя для овцы из списка:
+	static std::string randomName();
+
 	// Обновление каждый кадр в состоянии активности:
 	virtual void updateActive(const GameContext& context) = 0;
 
 	// Проверка на наличие указанного аттрибута:
 	bool hasAttribute(SheepAttribute attribute) const;
-
-	// Логика избегания стен:
-	sf::Vector2f avoidWalls(const sf::Vector2u& windowSize);
-
-	// Система выбора наилучшего направления движения:
-	sf::Vector2f chooseDirection(const sf::Vector2f& desired, const GameContext& context);
 	
+	// Логика поведения в состоянии IDLE:
 	void updateIdle();
 
+	// Логика поведения в состоянии WALK:
 	void updateWalk(const float dt);
 
+	// Проверяет окончание состояния ACTIVE:
 	void checkActiveEnd(const GameContext& context);
+
+	// Собирает данные овцы для рулевого:
+	SteerInput makeSteerInput() const;
 
 
 public:
@@ -111,10 +120,14 @@ public:
 //	virtual void onDeath();
 
 	// Возвращает имя текущей овцы. Необходима для овцы редкого класса (с именем dova), а также для парочки пасхалок. Смысловой нагрузки никакой не имеет.
-	std::string getName();
+	std::string getName() const;
 
 	// Возвращает тип овцы,
-	SheepType getSheepType();
+	SheepType getSheepType() const;
 
+	// Проверяет состояние овцы на Active:
 	bool hasActiveState() const;
+
+	// Отображает коллизию и радиус паники:
+	void _drawDebug(sf::RenderTarget& target) const override;
 };
