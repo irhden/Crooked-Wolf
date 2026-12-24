@@ -1,110 +1,72 @@
-# Указывает минимальную версию CMake, необходимую для проекта.
+# Общие настройки проекта: стандарт C++17.
 cmake_minimum_required(VERSION 3.21)
-
-# Объявляет проект CrookedWolf.
-# LANGUAGES CXX означает, что проект использует C++.
 project(CrookedWolf LANGUAGES CXX)
 
-# Устанавливаем стандарт C++17.
 set(CMAKE_CXX_STANDARD 17)
-
-# Требуем поддержку указанного стандарта.
-# CMake не должен незаметно переключаться на более старый стандарт.
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
-# Отключаем нестандартные расширения компилятора.
-# Используем обычный C++17 вместо диалектов вроде GNU C++.
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Путь к установленному SDK SFML.
-# CMake будет искать здесь файл SFMLConfig.cmake,
-# который сообщает ему, как подключать библиотеку SFML.
-set(SFML_DIR
-    "D:/Libraries/SFML-2.6.0/lib/cmake/SFML"
-    CACHE PATH "SFML CMake directory"
-)
 
-# Находим SFML версии 2.6.
-# CONFIG означает, что ищем конфигурационный файл самой библиотеки.
-# REQUIRED означает, что без SFML конфигурация проекта завершится ошибкой.
-# COMPONENTS перечисляет необходимые модули SFML.
-find_package(SFML 2.6 CONFIG
-    REQUIRED
-    COMPONENTS 
-    graphics 
-    window 
-    system 
-    audio
+# Статическая компоновка SFML и библиотек MSVC:
+set(BUILD_SHARED_LIBS OFF)
+set(SFML_USE_STATIC_STD_LIBS TRUE)
+set(CMAKE_POLICY_DEFAULT_CMP0091 NEW)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
+# Загрузка SFML 2.6.2 с GitHub в build/_deps.
+include(FetchContent)
+FetchContent_Declare(SFML
+    GIT_REPOSITORY https://github.com/SFML/SFML.git
+    GIT_TAG 2.6.2
+    GIT_SHALLOW ON
 )
- 
-# Создаём исполняемый файл CrookedWolf.
-# Все перечисленные .cpp-файлы будут скомпилированы
-# и связаны в одну программу.
+FetchContent_MakeAvailable(SFML)
+
+
+# Исходные файлы игры:
 add_executable(CrookedWolf
     src/main.cpp
 
-    src/Core/Game.cpp
+    src/core/Game.cpp
 
-    src/Entities/Entity.cpp
-    src/Entities/Player.cpp
-    src/Entities/Sheep.cpp
-    src/Entities/SheepNormal.cpp
+    src/entities/Entity.cpp
+    src/entities/Player.cpp
+    src/entities/Sheep.cpp
+    src/entities/SheepNormal.cpp
     src/entities/SheepSteering.cpp
 
-    src/Systems/AnimationSystem.cpp
-    src/Systems/EntityManager.cpp
-    src/Systems/InputSystem.cpp
-    src/Systems/InversionSystem.cpp
-    src/Systems/SheepSpawner.cpp
-    src/Systems/TextureManager.cpp
+    src/systems/AnimationSystem.cpp
+    src/systems/EntityManager.cpp
+    src/systems/InputSystem.cpp
+    src/systems/InversionSystem.cpp
+    src/systems/SheepSpawner.cpp
+    src/systems/TextureManager.cpp
 
     src/ui/GameOverOverlay.cpp
-    src/UI/HUD.cpp
-    src/UI/PauseOverlay.cpp
-    src/UI/ProgressBar.cpp
-    src/UI/Overlay.cpp
-    src/UI/Button.cpp
+    src/ui/HUD.cpp
+    src/ui/PauseOverlay.cpp
+    src/ui/ProgressBar.cpp
+    src/ui/Overlay.cpp
+    src/ui/Button.cpp
 )
 
-# Добавляем каталоги, в которых компилятор будет искать заголовки.
-# PRIVATE означает, что эти настройки относятся к CrookedWolf,
-# а не автоматически передаются другим целям, которые могли бы
-# использовать эту цель как библиотеку.
+# Каталоги заголовочных файлов:
 target_include_directories(CrookedWolf PRIVATE
-    # Корневая папка с заголовками.
     "${CMAKE_CURRENT_SOURCE_DIR}/include"
-
-    # Папка с именем проекта внутри include.
     "${CMAKE_CURRENT_SOURCE_DIR}/include/Crooked Wolf"
 )
 
-# Рекурсивно собираем пути ко всем заголовкам .h и .hpp
-# внутри include/Crooked Wolf и его подпапок.
-#
-# CONFIGURE_DEPENDS просит CMake повторно проверить список файлов
-# при следующей сборке, если состав найденных файлов изменился.
 file(GLOB_RECURSE PROJECT_HEADERS CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/include/Crooked Wolf/*.h"
     "${CMAKE_CURRENT_SOURCE_DIR}/include/Crooked Wolf/*.hpp"
 )
-
-# Перебираем каждый найденный заголовок.
 foreach(HEADER_FILE IN LISTS PROJECT_HEADERS)
-    # Из полного пути к заголовку получаем путь к его папке.
-    # Например:
-    # include/Crooked Wolf/systems/InversionSystem.h
-    # превращается в:
-    # include/Crooked Wolf/systems
     get_filename_component(HEADER_DIR "${HEADER_FILE}" DIRECTORY)
-
-    # Добавляем папку этого заголовка в пути поиска.
-    # Благодаря этому компилятор может находить заголовок
-    # по одному имени файла, например InversionSystem.h.
     target_include_directories(CrookedWolf PRIVATE "${HEADER_DIR}")
 endforeach()
 
-# Подключаем библиотеки SFML к цели CrookedWolf.
-# Эти модули нужны на этапе компоновки программы.
+
+# Модули SFML:
 target_link_libraries(CrookedWolf PRIVATE
     sfml-graphics
     sfml-window
@@ -112,24 +74,29 @@ target_link_libraries(CrookedWolf PRIVATE
     sfml-audio
 )
 
-# После успешной сборки копируем файлы из папки sfml
-# в каталог, где находится собранный исполняемый файл.
-# Например, при конфигурации Debug это может быть build/Debug.
+# Рабочий каталог при запуске из Visual Studio:
+set_target_properties(CrookedWolf PROPERTIES
+    VS_DEBUGGER_WORKING_DIRECTORY "$<TARGET_FILE_DIR:CrookedWolf>"
+)
+
+# Копирование openal32.dll к исполняемому файлу:
 if(WIN32)
+    if(CMAKE_SIZEOF_VOID_P EQUAL 8)
+        set(SFML_ARCH x64)
+    else()
+        set(SFML_ARCH x86)
+    endif()
+
     add_custom_command(TARGET CrookedWolf POST_BUILD
-        
-    # Используем встроенную команду CMake для копирования папок.
-        # CMAKE_SOURCE_DIR — корень проекта.
-        # TARGET_FILE_DIR:CrookedWolf — каталог с CrookedWolf.exe.
-        COMMAND ${CMAKE_COMMAND} -E copy_directory
-            "${CMAKE_SOURCE_DIR}/sfml"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${sfml_SOURCE_DIR}/extlibs/bin/${SFML_ARCH}/openal32.dll"
             "$<TARGET_FILE_DIR:CrookedWolf>"
     )
 endif()
 
-# После успешной сборки копируем игровые ресурсы (текстуры, шрифты и другие файлы, лежащие в assets):
+# Копирование ресурсов игры к исполняемому файлу:
 add_custom_command(TARGET CrookedWolf POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
-        "${CMAKE_SOURCE_DIR}/assets"
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets"
         "$<TARGET_FILE_DIR:CrookedWolf>/assets"
 )
