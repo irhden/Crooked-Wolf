@@ -25,11 +25,11 @@ struct EntityConfig {
 
 class Entity {
 protected:
-	sf::CircleShape collider;					// Для обработки коллизии.
+	sf::CircleShape collider;								// Для обработки коллизии.
 	sf::Sprite sprite;
-	sf::Vector2f baseSpriteScale;				// Базовый масштаб текущей текстуры.
-	sf::Vector2f direction = { 0.f, 0.f };	// Направление движения.
-	AnimationSystem animation;					// Для Анимаций.
+	sf::Vector2f baseSpriteScale = { 1.f, 1.f };		// Базовый масштаб текущей текстуры.
+	sf::Vector2f direction = { 0.f, 0.f };				// Направление движения.
+	AnimationSystem animation;								// Для Анимаций.
 
 	// Характеристики:
 	float health, maxHealth, speed, damage;

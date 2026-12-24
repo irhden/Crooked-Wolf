@@ -6,6 +6,7 @@ AnimationSystem::AnimationSystem(sf::Sprite& sprite, const AnimationConfig& conf
 	: sprite(sprite), config(config) {
 	// По умолчанию анимация в состоянии покоя:
 	setState(AnimationState::Idle);
+	setTexture(this->config.idleTexture);
 }
 
 

@@ -63,7 +63,7 @@ private:
    sf::Sprite& sprite;        // Ссылка на спрайт объекта для возможности изменения.
    AnimationConfig config;    // Текущий список настроек для анимаций.
 
-   AnimationState state;      // Текущее состояние анимации.
+   AnimationState state = AnimationState::Idle;      // Текущее состояние анимации.
    float timer = 0.f;         // Таймер анимации.
    float duration = 0.f;      // Продолжительность текущего состояния анимации.
    bool finished = false;     // Завершена ли анимация?
