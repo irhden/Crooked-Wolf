@@ -8,8 +8,8 @@
 class SheepSpawner {
 private:
    float spawnTimer = 0.f, spawnInterval = 3.f;
-   const int MAX_SHEEP = 8;      // Максимальное количество овец на арене.
-   int maxSheep = MAX_SHEEP;     // Тоже макс. кол-во, но изменяется по мере повышения сложности.
+   const int MAX_SHEEP = 8;      // РњР°РєСЃРёРјР°Р»СЊРЅРѕРµ РєРѕР»РёС‡РµСЃС‚РІРѕ РѕРІРµС† РЅР° Р°СЂРµРЅРµ.
+   int maxSheep = MAX_SHEEP;     // РўРѕР¶Рµ РјР°РєСЃ. РєРѕР»-РІРѕ, РЅРѕ РёР·РјРµРЅСЏРµС‚СЃСЏ РїРѕ РјРµСЂРµ РїРѕРІС‹С€РµРЅРёСЏ СЃР»РѕР¶РЅРѕСЃС‚Рё.
    TextureManager& textures;
 
 private:

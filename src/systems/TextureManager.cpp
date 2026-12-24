@@ -2,7 +2,7 @@
 #include <iostream>
 
 TextureManager::TextureManager() {
-   // Создание розово-чёрной шахматной картинки, для пропавших текстур:
+   // РЎРѕР·РґР°РЅРёРµ СЂРѕР·РѕРІРѕ-С‡С‘СЂРЅРѕР№ С€Р°С…РјР°С‚РЅРѕР№ РєР°СЂС‚РёРЅРєРё, РґР»СЏ РїСЂРѕРїР°РІС€РёС… С‚РµРєСЃС‚СѓСЂ:
    const int SIZE_IMG = 64;
    sf::Image img;
    img.create(SIZE_IMG, SIZE_IMG);
@@ -25,7 +25,7 @@ bool TextureManager::load(const std::string& key, const std::string& path) {
    const std::string fullPath = "assets/textures/" + path;
    sf::Texture tex;
 
-   // Обработчик ошибки при загрузке текстуры:
+   // РћР±СЂР°Р±РѕС‚С‡РёРє РѕС€РёР±РєРё РїСЂРё Р·Р°РіСЂСѓР·РєРµ С‚РµРєСЃС‚СѓСЂС‹:
    if (!tex.loadFromFile(fullPath)) {
       std::cerr << "\n[TextureManager] Warning: failed to load texture \"" << key
          << "\" from file: " << fullPath << "\n";
@@ -36,14 +36,14 @@ bool TextureManager::load(const std::string& key, const std::string& path) {
    return true;
 }
 
-// Ищем текстуру по ключу. Нашли - отдаём её. Не нашли - один раз пишем ошибку
-// в консоль и отдаём розово-чёрную заглушку, чтобы игра не упала.
+// РС‰РµРј С‚РµРєСЃС‚СѓСЂСѓ РїРѕ РєР»СЋС‡Сѓ. РќР°С€Р»Рё - РѕС‚РґР°С‘Рј РµС‘. РќРµ РЅР°С€Р»Рё - РѕРґРёРЅ СЂР°Р· РїРёС€РµРј РѕС€РёР±РєСѓ
+// РІ РєРѕРЅСЃРѕР»СЊ Рё РѕС‚РґР°С‘Рј СЂРѕР·РѕРІРѕ-С‡С‘СЂРЅСѓСЋ Р·Р°РіР»СѓС€РєСѓ, С‡С‚РѕР±С‹ РёРіСЂР° РЅРµ СѓРїР°Р»Р°.
 sf::Texture& TextureManager::get(const std::string& key) {
    auto it = textures.find(key);
    if (it != textures.end())
       return it->second;
 
-   // Сообщаем об ошибке только один раз на ключ:
+   // РЎРѕРѕР±С‰Р°РµРј РѕР± РѕС€РёР±РєРµ С‚РѕР»СЊРєРѕ РѕРґРёРЅ СЂР°Р· РЅР° РєР»СЋС‡:
    if (reportedMissing.insert(key).second) {
       std::cerr << "\n[TextureManager] Warning: texture \"" << key
          << "\" not found (not loaded or load failed). Using placeholder.\n";

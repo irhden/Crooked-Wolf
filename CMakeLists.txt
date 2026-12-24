@@ -1,4 +1,4 @@
-# Общие настройки проекта: стандарт C++17.
+# РћР±С‰РёРµ РЅР°СЃС‚СЂРѕР№РєРё РїСЂРѕРµРєС‚Р°: СЃС‚Р°РЅРґР°СЂС‚ C++17.
 cmake_minimum_required(VERSION 3.21)
 project(CrookedWolf LANGUAGES CXX)
 
@@ -7,13 +7,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 
-# Статическая компоновка SFML и библиотек MSVC:
+# РЎС‚Р°С‚РёС‡РµСЃРєР°СЏ РєРѕРјРїРѕРЅРѕРІРєР° SFML Рё Р±РёР±Р»РёРѕС‚РµРє MSVC:
 set(BUILD_SHARED_LIBS OFF)
 set(SFML_USE_STATIC_STD_LIBS TRUE)
 set(CMAKE_POLICY_DEFAULT_CMP0091 NEW)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
-# Загрузка SFML 2.6.2 с GitHub в build/_deps.
+# Р—Р°РіСЂСѓР·РєР° SFML 2.6.2 СЃ GitHub РІ build/_deps.
 include(FetchContent)
 FetchContent_Declare(SFML
     GIT_REPOSITORY https://github.com/SFML/SFML.git
@@ -23,7 +23,7 @@ FetchContent_Declare(SFML
 FetchContent_MakeAvailable(SFML)
 
 
-# Исходные файлы игры:
+# РСЃС…РѕРґРЅС‹Рµ С„Р°Р№Р»С‹ РёРіСЂС‹:
 add_executable(CrookedWolf
     src/main.cpp
 
@@ -50,7 +50,12 @@ add_executable(CrookedWolf
     src/ui/Button.cpp
 )
 
-# Каталоги заголовочных файлов:
+# РљРѕРґРёСЂРѕРІРєР° РёСЃС…РѕРґРЅС‹С… С„Р°Р№Р»РѕРІ (UTF-8):
+if(MSVC)
+    target_compile_options(CrookedWolf PRIVATE /utf-8)
+endif()
+
+# РљР°С‚Р°Р»РѕРіРё Р·Р°РіРѕР»РѕРІРѕС‡РЅС‹С… С„Р°Р№Р»РѕРІ:
 target_include_directories(CrookedWolf PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/include"
     "${CMAKE_CURRENT_SOURCE_DIR}/include/Crooked Wolf"
@@ -66,7 +71,7 @@ foreach(HEADER_FILE IN LISTS PROJECT_HEADERS)
 endforeach()
 
 
-# Модули SFML:
+# РњРѕРґСѓР»Рё SFML:
 target_link_libraries(CrookedWolf PRIVATE
     sfml-graphics
     sfml-window
@@ -74,12 +79,12 @@ target_link_libraries(CrookedWolf PRIVATE
     sfml-audio
 )
 
-# Рабочий каталог при запуске из Visual Studio:
+# Р Р°Р±РѕС‡РёР№ РєР°С‚Р°Р»РѕРі РїСЂРё Р·Р°РїСѓСЃРєРµ РёР· Visual Studio:
 set_target_properties(CrookedWolf PROPERTIES
     VS_DEBUGGER_WORKING_DIRECTORY "$<TARGET_FILE_DIR:CrookedWolf>"
 )
 
-# Копирование openal32.dll к исполняемому файлу:
+# РљРѕРїРёСЂРѕРІР°РЅРёРµ openal32.dll Рє РёСЃРїРѕР»РЅСЏРµРјРѕРјСѓ С„Р°Р№Р»Сѓ:
 if(WIN32)
     if(CMAKE_SIZEOF_VOID_P EQUAL 8)
         set(SFML_ARCH x64)
@@ -94,7 +99,7 @@ if(WIN32)
     )
 endif()
 
-# Копирование ресурсов игры к исполняемому файлу:
+# РљРѕРїРёСЂРѕРІР°РЅРёРµ СЂРµСЃСѓСЂСЃРѕРІ РёРіСЂС‹ Рє РёСЃРїРѕР»РЅСЏРµРјРѕРјСѓ С„Р°Р№Р»Сѓ:
 add_custom_command(TARGET CrookedWolf POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${CMAKE_CURRENT_SOURCE_DIR}/assets"

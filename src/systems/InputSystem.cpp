@@ -4,22 +4,22 @@ PlayerInput InputSystem::getPlayerInput(const InversionState& inversion) const {
    PlayerInput input;
    float x = 0.f, y = 0.f;
 
-   // Проверка нажатых клавиш и формирование вектора движения:
-   if (sf::Keyboard::isKeyPressed(sf::Keyboard::W)) y -= 1.f;   // Вверх.
-   if (sf::Keyboard::isKeyPressed(sf::Keyboard::S)) y += 1.f;   // Вниз.
-   if (sf::Keyboard::isKeyPressed(sf::Keyboard::A)) x -= 1.f;  // Влево.
-   if (sf::Keyboard::isKeyPressed(sf::Keyboard::D)) x += 1.f;  // Вправо.
+   // РџСЂРѕРІРµСЂРєР° РЅР°Р¶Р°С‚С‹С… РєР»Р°РІРёС€ Рё С„РѕСЂРјРёСЂРѕРІР°РЅРёРµ РІРµРєС‚РѕСЂР° РґРІРёР¶РµРЅРёСЏ:
+   if (sf::Keyboard::isKeyPressed(sf::Keyboard::W)) y -= 1.f;   // Р’РІРµСЂС….
+   if (sf::Keyboard::isKeyPressed(sf::Keyboard::S)) y += 1.f;   // Р’РЅРёР·.
+   if (sf::Keyboard::isKeyPressed(sf::Keyboard::A)) x -= 1.f;  // Р’Р»РµРІРѕ.
+   if (sf::Keyboard::isKeyPressed(sf::Keyboard::D)) x += 1.f;  // Р’РїСЂР°РІРѕ.
 
-   // Если ось X инвертирована, то меняем направление:
+   // Р•СЃР»Рё РѕСЃСЊ X РёРЅРІРµСЂС‚РёСЂРѕРІР°РЅР°, С‚Рѕ РјРµРЅСЏРµРј РЅР°РїСЂР°РІР»РµРЅРёРµ:
    if (inversion.invertX) {
       x *= -1;
    }
-   // Если ось Y инвертирована, то меняем направление:
+   // Р•СЃР»Рё РѕСЃСЊ Y РёРЅРІРµСЂС‚РёСЂРѕРІР°РЅР°, С‚Рѕ РјРµРЅСЏРµРј РЅР°РїСЂР°РІР»РµРЅРёРµ:
    if (inversion.invertY) {
       y *= -1;
    }
 
-   // Нормализация вектора, чтобы скорость по диагонали не была больше:
+   // РќРѕСЂРјР°Р»РёР·Р°С†РёСЏ РІРµРєС‚РѕСЂР°, С‡С‚РѕР±С‹ СЃРєРѕСЂРѕСЃС‚СЊ РїРѕ РґРёР°РіРѕРЅР°Р»Рё РЅРµ Р±С‹Р»Р° Р±РѕР»СЊС€Рµ:
    float length = std::sqrt(x * x + y * y);
 
    if (length > 0.f) {
@@ -27,7 +27,7 @@ PlayerInput InputSystem::getPlayerInput(const InversionState& inversion) const {
       y /= length;
    }
 
-   // Передача данных в систему ввода:
+   // РџРµСЂРµРґР°С‡Р° РґР°РЅРЅС‹С… РІ СЃРёСЃС‚РµРјСѓ РІРІРѕРґР°:
    input.direction = { x, y };
    input.attack = sf::Keyboard::isKeyPressed(sf::Keyboard::Space);
    return input;

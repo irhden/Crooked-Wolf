@@ -6,24 +6,24 @@
 #include <iostream>
 
 sf::Vector2f SheepSpawner::getSpawnPosition(const sf::Vector2u& windowSize) {
-   //int side = rand() % 4;  // Случайный выбор стороны для спавна.
+   //int side = rand() % 4;  // РЎР»СѓС‡Р°Р№РЅС‹Р№ РІС‹Р±РѕСЂ СЃС‚РѕСЂРѕРЅС‹ РґР»СЏ СЃРїР°РІРЅР°.
    //float x = 0, y = 0;
    //
-   //// Установка координат для спавна ЗА границами экрана:
+   //// РЈСЃС‚Р°РЅРѕРІРєР° РєРѕРѕСЂРґРёРЅР°С‚ РґР»СЏ СЃРїР°РІРЅР° Р—Рђ РіСЂР°РЅРёС†Р°РјРё СЌРєСЂР°РЅР°:
    //switch (side) {
-   //case 0:  // Слево:
+   //case 0:  // РЎР»РµРІРѕ:
    //   x = -50;
    //   y = rand() % windowSize.y;
    //   break;
-   //case 1:  // Справо:
+   //case 1:  // РЎРїСЂР°РІРѕ:
    //   x = windowSize.x + 50;
    //   y = rand() % windowSize.y;
    //   break;
-   //case 2:  // Вверху:
+   //case 2:  // Р’РІРµСЂС…Сѓ:
    //   x = rand() % windowSize.x;
    //   y = -50;
    //   break;
-   //case 3:  // Внизу:
+   //case 3:  // Р’РЅРёР·Сѓ:
    //   x = rand() % windowSize.x;
    //   y = windowSize.y + 50;
    //   break;
@@ -31,8 +31,8 @@ sf::Vector2f SheepSpawner::getSpawnPosition(const sf::Vector2u& windowSize) {
    //
    //return { x, y };
 
-   // Для прототипа:
-   float margin = 2.f; // Чтобы не у самой границы.
+   // Р”Р»СЏ РїСЂРѕС‚РѕС‚РёРїР°:
+   float margin = 2.f; // Р§С‚РѕР±С‹ РЅРµ Сѓ СЃР°РјРѕР№ РіСЂР°РЅРёС†С‹.
    float x = margin + rand() % (int)(windowSize.x - 2 * margin);
    float y = margin + rand() % (int)(windowSize.y - 2 * margin);
    return { x, y };
@@ -40,11 +40,11 @@ sf::Vector2f SheepSpawner::getSpawnPosition(const sf::Vector2u& windowSize) {
 
 
 int SheepSpawner::getRandomHP(const float difficultyMult) {
-	int baseHealth = 5;	// Изначальное здоровье, на которое впоследствии умножается коэффициент.
-	int minMult = 2;		// Минимальный возможный множитель (чтобы у овец минимум было 10 хп).
-	int maxMult = (5 * difficultyMult);	// Максимальный множитель, зависит от сложности.
+	int baseHealth = 5;	// РР·РЅР°С‡Р°Р»СЊРЅРѕРµ Р·РґРѕСЂРѕРІСЊРµ, РЅР° РєРѕС‚РѕСЂРѕРµ РІРїРѕСЃР»РµРґСЃС‚РІРёРё СѓРјРЅРѕР¶Р°РµС‚СЃСЏ РєРѕСЌС„С„РёС†РёРµРЅС‚.
+	int minMult = 2;		// РњРёРЅРёРјР°Р»СЊРЅС‹Р№ РІРѕР·РјРѕР¶РЅС‹Р№ РјРЅРѕР¶РёС‚РµР»СЊ (С‡С‚РѕР±С‹ Сѓ РѕРІРµС† РјРёРЅРёРјСѓРј Р±С‹Р»Рѕ 10 С…Рї).
+	int maxMult = (5 * difficultyMult);	// РњР°РєСЃРёРјР°Р»СЊРЅС‹Р№ РјРЅРѕР¶РёС‚РµР»СЊ, Р·Р°РІРёСЃРёС‚ РѕС‚ СЃР»РѕР¶РЅРѕСЃС‚Рё.
 
-	return (baseHealth * (rand() % maxMult + minMult)); // Базовое хп * на случайный множитель.
+	return (baseHealth * (rand() % maxMult + minMult)); // Р‘Р°Р·РѕРІРѕРµ С…Рї * РЅР° СЃР»СѓС‡Р°Р№РЅС‹Р№ РјРЅРѕР¶РёС‚РµР»СЊ.
 }
 
 
@@ -57,7 +57,7 @@ void SheepSpawner::adjustDifficulty(const float difficultyMult) {
 AnimationConfig SheepSpawner::createSheepAnimationConfig(SheepType type) {
    AnimationConfig config;
 
-   // Установка соответсвующих текстур:
+   // РЈСЃС‚Р°РЅРѕРІРєР° СЃРѕРѕС‚РІРµС‚СЃРІСѓСЋС‰РёС… С‚РµРєСЃС‚СѓСЂ:
    switch (type) {
    case SheepType::Normal:
       config.attackTexture = &textures.get("sheep");
@@ -91,12 +91,12 @@ AnimationConfig SheepSpawner::createSheepAnimationConfig(SheepType type) {
       break;
    }
 
-   // Набор эффектов передвижения:
+   // РќР°Р±РѕСЂ СЌС„С„РµРєС‚РѕРІ РїРµСЂРµРґРІРёР¶РµРЅРёСЏ:
    config.moveEffects = {
       AnimationConfig::AnimationEffect::Pulse
    };
 
-   // Набор эффектов смерти:
+   // РќР°Р±РѕСЂ СЌС„С„РµРєС‚РѕРІ СЃРјРµСЂС‚Рё:
    config.deathEffects = {
        AnimationConfig::AnimationEffect::Rotate,
        AnimationConfig::AnimationEffect::Fade
@@ -107,19 +107,19 @@ AnimationConfig SheepSpawner::createSheepAnimationConfig(SheepType type) {
 
 
 SheepType SheepSpawner::getRandomType(const float difficultyMult) {
-   // Dova, отдельный редкий случай (0,25% = 25 / 10000):
+   // Dova, РѕС‚РґРµР»СЊРЅС‹Р№ СЂРµРґРєРёР№ СЃР»СѓС‡Р°Р№ (0,25% = 25 / 10000):
    if ((rand() % 10000) < 25)
       return SheepType::Dova;
 
-   // Чем выше сложность, тем чаще появляются специальные типы овец:
+   // Р§РµРј РІС‹С€Рµ СЃР»РѕР¶РЅРѕСЃС‚СЊ, С‚РµРј С‡Р°С‰Рµ РїРѕСЏРІР»СЏСЋС‚СЃСЏ СЃРїРµС†РёР°Р»СЊРЅС‹Рµ С‚РёРїС‹ РѕРІРµС†:
    int roll = rand() % 100;
 
-   // Базовые шансы:
+   // Р‘Р°Р·РѕРІС‹Рµ С€Р°РЅСЃС‹:
    float cowboyChance = 5.f;
    float bellChance = 5.f;
    float fallChance = 5.f;
 
-   // Увеличиваем их с ростом сложности:
+   // РЈРІРµР»РёС‡РёРІР°РµРј РёС… СЃ СЂРѕСЃС‚РѕРј СЃР»РѕР¶РЅРѕСЃС‚Рё:
    cowboyChance += difficultyMult * 2.f;
    bellChance += difficultyMult * 2.f;
    fallChance += difficultyMult * 2.f;
@@ -138,28 +138,28 @@ SheepType SheepSpawner::getRandomType(const float difficultyMult) {
 
 
 std::vector<SheepAttribute> SheepSpawner::getRandomAttributes(SheepType type, const float difficulty) {
-   std::vector<SheepAttribute> attributes;   // Текущие аттрибуты которые получит овца.
+   std::vector<SheepAttribute> attributes;   // РўРµРєСѓС‰РёРµ Р°С‚С‚СЂРёР±СѓС‚С‹ РєРѕС‚РѕСЂС‹Рµ РїРѕР»СѓС‡РёС‚ РѕРІС†Р°.
 
-   // Аттрибут Angry:
+   // РђС‚С‚СЂРёР±СѓС‚ Angry:
    int angryChance = 5 + difficulty * 5;
 
-   // Dova и Bell не могут быть Angry:
+   // Dova Рё Bell РЅРµ РјРѕРіСѓС‚ Р±С‹С‚СЊ Angry:
    if (type != SheepType::Dova && type != SheepType::Bell) {
       if (rand() % 100 < angryChance)
          attributes.push_back(SheepAttribute::Angry);
    }
 
-   // Аттрибут Fast:
+   // РђС‚С‚СЂРёР±СѓС‚ Fast:
    int fastChance = 5 + int(difficulty) * 4;
    if (rand() % 100 < fastChance)
       attributes.push_back(SheepAttribute::Fast);
 
-   // Аттрибуты Tank и Small:
+   // РђС‚С‚СЂРёР±СѓС‚С‹ Tank Рё Small:
    int sizeRoll = rand() % 100;
    int tankChance = 3 + difficulty * 2;
    int smallChance = 5 + difficulty * 2;
 
-   // Чтобы овца не получила одновременно (Small и Tank):
+   // Р§С‚РѕР±С‹ РѕРІС†Р° РЅРµ РїРѕР»СѓС‡РёР»Р° РѕРґРЅРѕРІСЂРµРјРµРЅРЅРѕ (Small Рё Tank):
    if (sizeRoll < smallChance) {
       attributes.push_back(SheepAttribute::Small);
    }
@@ -214,45 +214,45 @@ void SheepSpawner::update(EntityManager& entities, GameContext& context) {
    spawnTimer += context.dt;
    adjustDifficulty(context.difficultyMult);
 
-   // Проверяем, не настало ли время для спавна:
+   // РџСЂРѕРІРµСЂСЏРµРј, РЅРµ РЅР°СЃС‚Р°Р»Рѕ Р»Рё РІСЂРµРјСЏ РґР»СЏ СЃРїР°РІРЅР°:
    if (spawnTimer < spawnInterval)
       return;
 
-   // Обнуляем таймер спавна и считаем сколько сейчас есть овец на карте:
-   spawnTimer = 0.f;    // Обнуляем таймер спавна.
+   // РћР±РЅСѓР»СЏРµРј С‚Р°Р№РјРµСЂ СЃРїР°РІРЅР° Рё СЃС‡РёС‚Р°РµРј СЃРєРѕР»СЊРєРѕ СЃРµР№С‡Р°СЃ РµСЃС‚СЊ РѕРІРµС† РЅР° РєР°СЂС‚Рµ:
+   spawnTimer = 0.f;    // РћР±РЅСѓР»СЏРµРј С‚Р°Р№РјРµСЂ СЃРїР°РІРЅР°.
    int currentSheepCount = entities.countByType(EntityType::Sheep);
      
-   // Проверяем кол-во овец на лимит для спавна:
+   // РџСЂРѕРІРµСЂСЏРµРј РєРѕР»-РІРѕ РѕРІРµС† РЅР° Р»РёРјРёС‚ РґР»СЏ СЃРїР°РІРЅР°:
    if (currentSheepCount > maxSheep)
       return;
 
 
-   // Основные параметры для овец:
-   sf::Vector2f pos = getSpawnPosition(context.windowSize);    // Получаем случайное местоположение для спавна.
-   SheepType type = getRandomType(context.difficultyMult);   // Выбирается случайный тип овцы в зависимости от сложности и шанса появления.
+   // РћСЃРЅРѕРІРЅС‹Рµ РїР°СЂР°РјРµС‚СЂС‹ РґР»СЏ РѕРІРµС†:
+   sf::Vector2f pos = getSpawnPosition(context.windowSize);    // РџРѕР»СѓС‡Р°РµРј СЃР»СѓС‡Р°Р№РЅРѕРµ РјРµСЃС‚РѕРїРѕР»РѕР¶РµРЅРёРµ РґР»СЏ СЃРїР°РІРЅР°.
+   SheepType type = getRandomType(context.difficultyMult);   // Р’С‹Р±РёСЂР°РµС‚СЃСЏ СЃР»СѓС‡Р°Р№РЅС‹Р№ С‚РёРї РѕРІС†С‹ РІ Р·Р°РІРёСЃРёРјРѕСЃС‚Рё РѕС‚ СЃР»РѕР¶РЅРѕСЃС‚Рё Рё С€Р°РЅСЃР° РїРѕСЏРІР»РµРЅРёСЏ.
    AnimationConfig cfganim = createSheepAnimationConfig(type);
 
-   // Основные характеристики (по умолчанию):
+   // РћСЃРЅРѕРІРЅС‹Рµ С…Р°СЂР°РєС‚РµСЂРёСЃС‚РёРєРё (РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ):
    EntityConfig cfg;
    cfg.visualSize = 150.f;
    cfg.damage = 10.f + (1 * context.difficultyMult);
-   cfg.maxHealth = getRandomHP(context.difficultyMult);      // Получаем случайное значение здоровья.
+   cfg.maxHealth = getRandomHP(context.difficultyMult);      // РџРѕР»СѓС‡Р°РµРј СЃР»СѓС‡Р°Р№РЅРѕРµ Р·РЅР°С‡РµРЅРёРµ Р·РґРѕСЂРѕРІСЊСЏ.
 
-   // Основные характеристики для овцы:
+   // РћСЃРЅРѕРІРЅС‹Рµ С…Р°СЂР°РєС‚РµСЂРёСЃС‚РёРєРё РґР»СЏ РѕРІС†С‹:
    SheepConfig cfgsheep;
    cfgsheep.panicRadiusK = 3.5f;
    cfgsheep.runSpeed = 285.f + (1 * context.difficultyMult);
    cfgsheep.type = type;
 
-   // Параметры (аттрибуты) для овцы определённого типа:
+   // РџР°СЂР°РјРµС‚СЂС‹ (Р°С‚С‚СЂРёР±СѓС‚С‹) РґР»СЏ РѕРІС†С‹ РѕРїСЂРµРґРµР»С‘РЅРЅРѕРіРѕ С‚РёРїР°:
    std::vector<SheepAttribute> attributes = getRandomAttributes(type, context.difficultyMult);
    applyAttributes(cfg, cfgsheep, attributes);
    cfgsheep.attributes = attributes;
 
 
-   // Добавление новоиспеченной овцы в стадо:
-   ///// Здесь создаётся только ОБЫЧНАЯ овца, а нужно будет сделать так чтобы создавалась овца нужного типа.
-   ///// + Тогда в конструкторе дова прописать чтобы она получала имя Дова.
+   // Р”РѕР±Р°РІР»РµРЅРёРµ РЅРѕРІРѕРёСЃРїРµС‡РµРЅРЅРѕР№ РѕРІС†С‹ РІ СЃС‚Р°РґРѕ:
+   ///// Р—РґРµСЃСЊ СЃРѕР·РґР°С‘С‚СЃСЏ С‚РѕР»СЊРєРѕ РћР‘Р«Р§РќРђРЇ РѕРІС†Р°, Р° РЅСѓР¶РЅРѕ Р±СѓРґРµС‚ СЃРґРµР»Р°С‚СЊ С‚Р°Рє С‡С‚РѕР±С‹ СЃРѕР·РґР°РІР°Р»Р°СЃСЊ РѕРІС†Р° РЅСѓР¶РЅРѕРіРѕ С‚РёРїР°.
+   ///// + РўРѕРіРґР° РІ РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂРµ РґРѕРІР° РїСЂРѕРїРёСЃР°С‚СЊ С‡С‚РѕР±С‹ РѕРЅР° РїРѕР»СѓС‡Р°Р»Р° РёРјСЏ Р”РѕРІР°.
    entities.add(std::make_unique<SheepNormal>(pos, cfg, cfganim, cfgsheep));
 }
 

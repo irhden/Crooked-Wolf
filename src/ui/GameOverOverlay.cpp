@@ -3,25 +3,25 @@
 GameOverOverlay::GameOverOverlay(sf::RenderWindow& window, const sf::Font& font) :
 	Overlay(window, font, "GAME OVER", sf::Color(100, 0, 0, 200))
 {
-	// Создание текста статистики (пока без текста):
+	// РЎРѕР·РґР°РЅРёРµ С‚РµРєСЃС‚Р° СЃС‚Р°С‚РёСЃС‚РёРєРё (РїРѕРєР° Р±РµР· С‚РµРєСЃС‚Р°):
 	int fontSize = 28;
 	lblSurvivalTime = addLabel("", fontSize, sf::Color::White, { centerScreen, 320 });
 	lblSheepEaten = addLabel("", fontSize, sf::Color::White, { centerScreen, 355 });
 	lblDovaEaten = addLabel("", fontSize, sf::Color::White, { centerScreen, 390 });
 
-	// Создание кнопок:
+	// РЎРѕР·РґР°РЅРёРµ РєРЅРѕРїРѕРє:
 	btnRestart = addButton("RESTART", 40, sf::Color::White, sf::Color::Red, { centerScreen, 460 });
 	btnExit = addButton("EXIT", 40, sf::Color::White, sf::Color::Red, { centerScreen, 510 });
 }
 
 
 void GameOverOverlay::setStats(const GameStats& stats) {
-	// Получаем общее количество секунд с таймера:
+	// РџРѕР»СѓС‡Р°РµРј РѕР±С‰РµРµ РєРѕР»РёС‡РµСЃС‚РІРѕ СЃРµРєСѓРЅРґ СЃ С‚Р°Р№РјРµСЂР°:
 	int totalSeconds = static_cast<int>(stats.survivalTime);
-	int minutes = totalSeconds / 60;		// Переводим в минуты.
-	int seconds = totalSeconds % 60;		// Переводим в секунды.
+	int minutes = totalSeconds / 60;		// РџРµСЂРµРІРѕРґРёРј РІ РјРёРЅСѓС‚С‹.
+	int seconds = totalSeconds % 60;		// РџРµСЂРµРІРѕРґРёРј РІ СЃРµРєСѓРЅРґС‹.
 
-	// Объединяем в читаемый вид (в строку):
+	// РћР±СЉРµРґРёРЅСЏРµРј РІ С‡РёС‚Р°РµРјС‹Р№ РІРёРґ (РІ СЃС‚СЂРѕРєСѓ):
 	std::string time = 
 		"Time survived: " + std::to_string(minutes) + ":" + (seconds < 10 ? "0" : "") + std::to_string(seconds);
 

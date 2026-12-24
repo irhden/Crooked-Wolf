@@ -4,7 +4,7 @@
 
 AnimationSystem::AnimationSystem(sf::Sprite& sprite, const AnimationConfig& config) 
 	: sprite(sprite), config(config) {
-	// Ïî óìîë÷àíèþ àíèìàöèÿ â ñîñòîÿíèè ïîêîÿ:
+	// ÐŸÐ¾ ÑƒÐ¼Ð¾Ð»Ñ‡Ð°Ð½Ð¸ÑŽ Ð°Ð½Ð¸Ð¼Ð°Ñ†Ð¸Ñ Ð² ÑÐ¾ÑÑ‚Ð¾ÑÐ½Ð¸Ð¸ Ð¿Ð¾ÐºÐ¾Ñ:
 	setState(AnimationState::Idle);
 }
 
@@ -33,16 +33,16 @@ void AnimationSystem::update(float dt) {
 
 
 bool AnimationSystem::setState(AnimationState newState) {
-	// Åñëè ñîñòîÿíèå òàêîå æå, òî ïðîñòî ïðîïóñêàåì ñìåíó ñîñòîÿíèé è âîçâðàùàåì false:
+	// Ð•ÑÐ»Ð¸ ÑÐ¾ÑÑ‚Ð¾ÑÐ½Ð¸Ðµ Ñ‚Ð°ÐºÐ¾Ðµ Ð¶Ðµ, Ñ‚Ð¾ Ð¿Ñ€Ð¾ÑÑ‚Ð¾ Ð¿Ñ€Ð¾Ð¿ÑƒÑÐºÐ°ÐµÐ¼ ÑÐ¼ÐµÐ½Ñƒ ÑÐ¾ÑÑ‚Ð¾ÑÐ½Ð¸Ð¹ Ð¸ Ð²Ð¾Ð·Ð²Ñ€Ð°Ñ‰Ð°ÐµÐ¼ false:
 	if (state == newState)
 		return false;
 
-	// Îáíóëÿåì îñíîâíûå ïàðàìåòðû è ìåíÿåì ñîñòîÿíèå:
+	// ÐžÐ±Ð½ÑƒÐ»ÑÐµÐ¼ Ð¾ÑÐ½Ð¾Ð²Ð½Ñ‹Ðµ Ð¿Ð°Ñ€Ð°Ð¼ÐµÑ‚Ñ€Ñ‹ Ð¸ Ð¼ÐµÐ½ÑÐµÐ¼ ÑÐ¾ÑÑ‚Ð¾ÑÐ½Ð¸Ðµ:
 	state = newState;
 	timer = 0.f;
 	finished = false;
 
-	// Èçìåíÿåì òåêñòóðó ïîä òåêóùåå ñîñòîÿíèå:
+	// Ð˜Ð·Ð¼ÐµÐ½ÑÐµÐ¼ Ñ‚ÐµÐºÑÑ‚ÑƒÑ€Ñƒ Ð¿Ð¾Ð´ Ñ‚ÐµÐºÑƒÑ‰ÐµÐµ ÑÐ¾ÑÑ‚Ð¾ÑÐ½Ð¸Ðµ:
 	switch (state) {
 	case AnimationState::Idle:
 		setTexture(config.idleTexture);
@@ -66,13 +66,13 @@ bool AnimationSystem::setState(AnimationState newState) {
 		break;
 	}
 
-	// Ñîñòîÿíèå áûëî èçìåíåíî:
+	// Ð¡Ð¾ÑÑ‚Ð¾ÑÐ½Ð¸Ðµ Ð±Ñ‹Ð»Ð¾ Ð¸Ð·Ð¼ÐµÐ½ÐµÐ½Ð¾:
 	return true;
 }
 
 
 void AnimationSystem::setDirection(float x) {
-	// Îòçåðêàëèâàåì íàïðàâëåíèå è òåì ñàìûì îòçåðêàëèâàåì ñïðàéò:
+	// ÐžÑ‚Ð·ÐµÑ€ÐºÐ°Ð»Ð¸Ð²Ð°ÐµÐ¼ Ð½Ð°Ð¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¸Ðµ Ð¸ Ñ‚ÐµÐ¼ ÑÐ°Ð¼Ñ‹Ð¼ Ð¾Ñ‚Ð·ÐµÑ€ÐºÐ°Ð»Ð¸Ð²Ð°ÐµÐ¼ ÑÐ¿Ñ€Ð°Ð¹Ñ‚:
 	if (x > 0.f)
 		directionX = 1.f;
 	else if (x < 0.f)
@@ -90,16 +90,16 @@ bool AnimationSystem::isFinished() const {	return finished;	}
 
 
 void AnimationSystem::updateIdle() {
-	// Ïîêà ÷òî íè÷åãî, òê íåòó ïîëíîöåííîé àíèìàöèè :D
+	// ÐŸÐ¾ÐºÐ° Ñ‡Ñ‚Ð¾ Ð½Ð¸Ñ‡ÐµÐ³Ð¾, Ñ‚Ðº Ð½ÐµÑ‚Ñƒ Ð¿Ð¾Ð»Ð½Ð¾Ñ†ÐµÐ½Ð½Ð¾Ð¹ Ð°Ð½Ð¸Ð¼Ð°Ñ†Ð¸Ð¸ :D
 }
 
 
 void AnimationSystem::updateMove() {
-	float pulseSpeed = 8.f;		// Ñêîðîñòü ïóëüñàöèè.
+	float pulseSpeed = 8.f;		// Ð¡ÐºÐ¾Ñ€Ð¾ÑÑ‚ÑŒ Ð¿ÑƒÐ»ÑŒÑÐ°Ñ†Ð¸Ð¸.
 
-	// Ðàññ÷èòûâàåì êîýôôèöèåíò ïóëüñàöèè. sin() äà¸ò çíà÷åíèå îò -1 äî 1.
-	// Ïîýòîìó ðåçóëüòàò áóäåò ïðèìåðíî: (1 - 0.05 = 0.95) è  (1 + 0.05 = 1.05)
-	// Òî åñòü, îáúåêò áóäåò ñòàíîâèòüñÿ íà 5% ìåíüøå è íà 5% áîëüøå.
+	// Ð Ð°ÑÑÑ‡Ð¸Ñ‚Ñ‹Ð²Ð°ÐµÐ¼ ÐºÐ¾ÑÑ„Ñ„Ð¸Ñ†Ð¸ÐµÐ½Ñ‚ Ð¿ÑƒÐ»ÑŒÑÐ°Ñ†Ð¸Ð¸. sin() Ð´Ð°Ñ‘Ñ‚ Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ Ð¾Ñ‚ -1 Ð´Ð¾ 1.
+	// ÐŸÐ¾ÑÑ‚Ð¾Ð¼Ñƒ Ñ€ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚ Ð±ÑƒÐ´ÐµÑ‚ Ð¿Ñ€Ð¸Ð¼ÐµÑ€Ð½Ð¾: (1 - 0.05 = 0.95) Ð¸  (1 + 0.05 = 1.05)
+	// Ð¢Ð¾ ÐµÑÑ‚ÑŒ, Ð¾Ð±ÑŠÐµÐºÑ‚ Ð±ÑƒÐ´ÐµÑ‚ ÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ñ‚ÑŒÑÑ Ð½Ð° 5% Ð¼ÐµÐ½ÑŒÑˆÐµ Ð¸ Ð½Ð° 5% Ð±Ð¾Ð»ÑŒÑˆÐµ.
 	animationScale = 1.f + std::sin(timer * pulseSpeed) * 0.05f;
 }
 
@@ -148,14 +148,14 @@ void AnimationSystem::updateFlash() {
 
 
 void AnimationSystem::setTexture(const sf::Texture* texture) {
-	// Ïðîâåðêà íà íàëè÷èå òåêñòóðû:
+	// ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð½Ð° Ð½Ð°Ð»Ð¸Ñ‡Ð¸Ðµ Ñ‚ÐµÐºÑÑ‚ÑƒÑ€Ñ‹:
 	if (texture)
 		sprite.setTexture(*texture, true); 
 }
 
 
 void AnimationSystem::applyPulse(float progress) {
-	// Ðàññ÷èòûâàåì äîïîëíèòåëüíûé ìàñøòàá äëÿ ýôôåêòà:
+	// Ð Ð°ÑÑÑ‡Ð¸Ñ‚Ñ‹Ð²Ð°ÐµÐ¼ Ð´Ð¾Ð¿Ð¾Ð»Ð½Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ñ‹Ð¹ Ð¼Ð°ÑÑˆÑ‚Ð°Ð± Ð´Ð»Ñ ÑÑ„Ñ„ÐµÐºÑ‚Ð°:
 	animationScale = 1.f + std::sin(progress * 3.14159f) * 0.05f;
 }
 

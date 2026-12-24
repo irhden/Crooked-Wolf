@@ -3,17 +3,17 @@
 
 void Player::satietyUpdate(const float dt) {
    if (satiety <= 0) {
-      satiety = 0;   // Чтобы в UI не было отрицательного значения.
+      satiety = 0;   // Р§С‚РѕР±С‹ РІ UI РЅРµ Р±С‹Р»Рѕ РѕС‚СЂРёС†Р°С‚РµР»СЊРЅРѕРіРѕ Р·РЅР°С‡РµРЅРёСЏ.
       health -= dt;
 
       if (health <= 0) {
          alive = false;
-         health = 0.f;  // Чтобы в UI не было отрицательного значения.
+         health = 0.f;  // Р§С‚РѕР±С‹ РІ UI РЅРµ Р±С‹Р»Рѕ РѕС‚СЂРёС†Р°С‚РµР»СЊРЅРѕРіРѕ Р·РЅР°С‡РµРЅРёСЏ.
       }
       return;
    }
 
-   satiety -= (dt * 0.8f);    // Умножение на 0.Nf нужно чтобы Сытость не убывала слишком быстро.
+   satiety -= (dt * 0.8f);    // РЈРјРЅРѕР¶РµРЅРёРµ РЅР° 0.Nf РЅСѓР¶РЅРѕ С‡С‚РѕР±С‹ РЎС‹С‚РѕСЃС‚СЊ РЅРµ СѓР±С‹РІР°Р»Р° СЃР»РёС€РєРѕРј Р±С‹СЃС‚СЂРѕ.
 }
 
 
@@ -25,7 +25,7 @@ void Player::heal(const float amount){
 
 
 Player::Player(const sf::Vector2f position, const EntityConfig& cfg, const AnimationConfig& animation) : Entity(position, cfg, animation) {
-   // Характеристики:
+   // РҐР°СЂР°РєС‚РµСЂРёСЃС‚РёРєРё:
    maxSatiety = 50.f;
    satiety = maxSatiety;
 }
@@ -36,43 +36,43 @@ EntityType Player::getEntityType() const { return EntityType::Player; }
 
 void Player::attack(Entity& target) {
    if (attackTimer >= attackDelay) {
-      target.takeDamage(damage);  // Овца получает урон.
-      attackTimer = 0.f;         // Обнуляем таймер для возможности атаки.
+      target.takeDamage(damage);  // РћРІС†Р° РїРѕР»СѓС‡Р°РµС‚ СѓСЂРѕРЅ.
+      attackTimer = 0.f;         // РћР±РЅСѓР»СЏРµРј С‚Р°Р№РјРµСЂ РґР»СЏ РІРѕР·РјРѕР¶РЅРѕСЃС‚Рё Р°С‚Р°РєРё.
    }
 }
 
 
 void Player::update(const GameContext& context) {
-   // Работа логики анимации и изменение масштаба спрайта под них:
+   // Р Р°Р±РѕС‚Р° Р»РѕРіРёРєРё Р°РЅРёРјР°С†РёРё Рё РёР·РјРµРЅРµРЅРёРµ РјР°СЃС€С‚Р°Р±Р° СЃРїСЂР°Р№С‚Р° РїРѕРґ РЅРёС…:
    updateAnimation(context.dt);
 
-   // Обновляем игровой таймер атаки:
+   // РћР±РЅРѕРІР»СЏРµРј РёРіСЂРѕРІРѕР№ С‚Р°Р№РјРµСЂ Р°С‚Р°РєРё:
    attackTimer += context.dt;
 
-   // Применение движения с учётом скорости и времени кадра:
+   // РџСЂРёРјРµРЅРµРЅРёРµ РґРІРёР¶РµРЅРёСЏ СЃ СѓС‡С‘С‚РѕРј СЃРєРѕСЂРѕСЃС‚Рё Рё РІСЂРµРјРµРЅРё РєР°РґСЂР°:
    move(direction * speed * context.dt);
 
-   // Уменьшаем сытость:
+   // РЈРјРµРЅСЊС€Р°РµРј СЃС‹С‚РѕСЃС‚СЊ:
    satietyUpdate(context.dt);
 }
 
 
 void Player::onCollision(Entity& other){
-   // Если столкнулись с овцой:
+   // Р•СЃР»Рё СЃС‚РѕР»РєРЅСѓР»РёСЃСЊ СЃ РѕРІС†РѕР№:
    if (other.getEntityType() == EntityType::Sheep) {
       handleSheepCollision(other);
    }
 
-   // Простое отталкивание:
+   // РџСЂРѕСЃС‚РѕРµ РѕС‚С‚Р°Р»РєРёРІР°РЅРёРµ:
    applyCollisionPushback(other);
 }
 
 
 void Player::handleSheepCollision(Entity& sheep) {
-   // Пытаемся атаковать овцу:
+   // РџС‹С‚Р°РµРјСЃСЏ Р°С‚Р°РєРѕРІР°С‚СЊ РѕРІС†Сѓ:
    attack(sheep);
 
-   // Если овца умерла от нашей атаки, то восстанавливаем сытость:
+   // Р•СЃР»Рё РѕРІС†Р° СѓРјРµСЂР»Р° РѕС‚ РЅР°С€РµР№ Р°С‚Р°РєРё, С‚Рѕ РІРѕСЃСЃС‚Р°РЅР°РІР»РёРІР°РµРј СЃС‹С‚РѕСЃС‚СЊ:
    if (!sheep.isAlive()) {
       float amountHeal = (sheep.getMaxHealth() / 10.f) * 2.f;
       heal(amountHeal);
@@ -81,14 +81,14 @@ void Player::handleSheepCollision(Entity& sheep) {
 
 
 void Player::applyCollisionPushback(const Entity& other) {
-   // Направление от другого Entity к Player:
+   // РќР°РїСЂР°РІР»РµРЅРёРµ РѕС‚ РґСЂСѓРіРѕРіРѕ Entity Рє Player:
    sf::Vector2f direction = collider.getPosition() - other.getPosition();
 
-   // Нормализуем направление:
+   // РќРѕСЂРјР°Р»РёР·СѓРµРј РЅР°РїСЂР°РІР»РµРЅРёРµ:
    direction = math::normalizeVector(direction);
 
-   // Немного отталкиваем Player:
-   move(direction * 0.5f); // Сила отталкивания.
+   // РќРµРјРЅРѕРіРѕ РѕС‚С‚Р°Р»РєРёРІР°РµРј Player:
+   move(direction * 0.5f); // РЎРёР»Р° РѕС‚С‚Р°Р»РєРёРІР°РЅРёСЏ.
 }
 
 

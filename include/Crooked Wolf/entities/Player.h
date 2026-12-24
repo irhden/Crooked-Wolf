@@ -6,42 +6,42 @@
 
 class Player : public Entity {
 private:
-   float satiety, maxSatiety;                      // Параметры сытости.
-   float attackTimer = 0.f, attackDelay = 1.f;     // Задержка для атаки во избежании спама атак.
+   float satiety, maxSatiety;                      // РџР°СЂР°РјРµС‚СЂС‹ СЃС‹С‚РѕСЃС‚Рё.
+   float attackTimer = 0.f, attackDelay = 1.f;     // Р—Р°РґРµСЂР¶РєР° РґР»СЏ Р°С‚Р°РєРё РІРѕ РёР·Р±РµР¶Р°РЅРёРё СЃРїР°РјР° Р°С‚Р°Рє.
 
-   // Обновление сытости:
+   // РћР±РЅРѕРІР»РµРЅРёРµ СЃС‹С‚РѕСЃС‚Рё:
    void satietyUpdate(const float dt);
 
-   // Восстановление сытости на amount:
+   // Р’РѕСЃСЃС‚Р°РЅРѕРІР»РµРЅРёРµ СЃС‹С‚РѕСЃС‚Рё РЅР° amount:
    void heal(const float amount);
 
-   // Возвращает текущий тип класса из списка EntityType в Entity:
+   // Р’РѕР·РІСЂР°С‰Р°РµС‚ С‚РµРєСѓС‰РёР№ С‚РёРї РєР»Р°СЃСЃР° РёР· СЃРїРёСЃРєР° EntityType РІ Entity:
    EntityType getEntityType() const override;
 
    void attack(Entity& target);
 
-   // Обработка действий с овцой при столкновении с ней:
+   // РћР±СЂР°Р±РѕС‚РєР° РґРµР№СЃС‚РІРёР№ СЃ РѕРІС†РѕР№ РїСЂРё СЃС‚РѕР»РєРЅРѕРІРµРЅРёРё СЃ РЅРµР№:
    void handleSheepCollision(Entity& sheep);
 
-   // Применение отталкивания:
+   // РџСЂРёРјРµРЅРµРЅРёРµ РѕС‚С‚Р°Р»РєРёРІР°РЅРёСЏ:
    void applyCollisionPushback(const Entity& other);
 
 
 public:
    Player(const sf::Vector2f position, const EntityConfig& cfg, const AnimationConfig& animation);
 
-   // Обновление параметров игрока:
+   // РћР±РЅРѕРІР»РµРЅРёРµ РїР°СЂР°РјРµС‚СЂРѕРІ РёРіСЂРѕРєР°:
    void update(const GameContext& context) override;
 
-   // Обработка столкновений:
+   // РћР±СЂР°Р±РѕС‚РєР° СЃС‚РѕР»РєРЅРѕРІРµРЅРёР№:
    void onCollision(Entity& other) override;
 
-   // Предоставляет текущее значение сытости:
+   // РџСЂРµРґРѕСЃС‚Р°РІР»СЏРµС‚ С‚РµРєСѓС‰РµРµ Р·РЅР°С‡РµРЅРёРµ СЃС‹С‚РѕСЃС‚Рё:
    float getSatiety() const;
 
-   // Предоставляет максимальное значение сытости:
+   // РџСЂРµРґРѕСЃС‚Р°РІР»СЏРµС‚ РјР°РєСЃРёРјР°Р»СЊРЅРѕРµ Р·РЅР°С‡РµРЅРёРµ СЃС‹С‚РѕСЃС‚Рё:
    float getMaxSatiety() const;
 
-   // Применяет данные переданные с ввода:
+   // РџСЂРёРјРµРЅСЏРµС‚ РґР°РЅРЅС‹Рµ РїРµСЂРµРґР°РЅРЅС‹Рµ СЃ РІРІРѕРґР°:
    void applyInput(const PlayerInput& input);
 };

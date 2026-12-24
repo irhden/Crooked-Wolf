@@ -1,10 +1,10 @@
 #include "Crooked Wolf/systems/InversionSystem.h"
-#include <ctime>     // Для rand() и srand().
-#include <cstdlib>   // Для time.
+#include <ctime>     // Р”Р»СЏ rand() Рё srand().
+#include <cstdlib>   // Р”Р»СЏ time.
 
 InversionSystem::InversionSystem() {
-   // Это нужно чтобы исправить проблему с инверсией вначале игры,
-   // так как: (interal = 0) и (timer = 0), сразу запускается инверися.
+   // Р­С‚Рѕ РЅСѓР¶РЅРѕ С‡С‚РѕР±С‹ РёСЃРїСЂР°РІРёС‚СЊ РїСЂРѕР±Р»РµРјСѓ СЃ РёРЅРІРµСЂСЃРёРµР№ РІРЅР°С‡Р°Р»Рµ РёРіСЂС‹,
+   // С‚Р°Рє РєР°Рє: (interal = 0) Рё (timer = 0), СЃСЂР°Р·Сѓ Р·Р°РїСѓСЃРєР°РµС‚СЃСЏ РёРЅРІРµСЂРёСЃСЏ.
    randomInterval();
 }
 
@@ -44,7 +44,7 @@ void InversionSystem::startWarning() {
    state.phase = InversionState::Phase::Warning;
    state.timer = 0.f;
 
-   // Случайно выбираем какую из осей инвертировать:
+   // РЎР»СѓС‡Р°Р№РЅРѕ РІС‹Р±РёСЂР°РµРј РєР°РєСѓСЋ РёР· РѕСЃРµР№ РёРЅРІРµСЂС‚РёСЂРѕРІР°С‚СЊ:
    if (std::rand() % 2 == 0) {
       state.axis = InversionState::Axis::Horizontal;
    }
@@ -55,15 +55,15 @@ void InversionSystem::startWarning() {
 
 
 void InversionSystem::startInversion() {
-   // В зависимости от выбора, инвертируем ту или иную ось:
+   // Р’ Р·Р°РІРёСЃРёРјРѕСЃС‚Рё РѕС‚ РІС‹Р±РѕСЂР°, РёРЅРІРµСЂС‚РёСЂСѓРµРј С‚Сѓ РёР»Рё РёРЅСѓСЋ РѕСЃСЊ:
    if (state.axis == InversionState::Axis::Horizontal) {
-      state.invertX = !state.invertX;     // Изменяет булевое значение оси на противоположное.
+      state.invertX = !state.invertX;     // РР·РјРµРЅСЏРµС‚ Р±СѓР»РµРІРѕРµ Р·РЅР°С‡РµРЅРёРµ РѕСЃРё РЅР° РїСЂРѕС‚РёРІРѕРїРѕР»РѕР¶РЅРѕРµ.
    }
    else if (state.axis == InversionState::Axis::Vertical) {
-      state.invertY = !state.invertY;     // Изменяет булевое значение оси на противоположное.
+      state.invertY = !state.invertY;     // РР·РјРµРЅСЏРµС‚ Р±СѓР»РµРІРѕРµ Р·РЅР°С‡РµРЅРёРµ РѕСЃРё РЅР° РїСЂРѕС‚РёРІРѕРїРѕР»РѕР¶РЅРѕРµ.
    }
 
-   // Инверсия произошла, начинаем новый цикл ожидания:
+   // РРЅРІРµСЂСЃРёСЏ РїСЂРѕРёР·РѕС€Р»Р°, РЅР°С‡РёРЅР°РµРј РЅРѕРІС‹Р№ С†РёРєР» РѕР¶РёРґР°РЅРёСЏ:
    resetCycle();
 }
 
@@ -76,6 +76,6 @@ void InversionSystem::resetCycle() {
 
 
 void InversionSystem::randomInterval() {
-   // Время ожидания до следующей инверсии (в секундах):
+   // Р’СЂРµРјСЏ РѕР¶РёРґР°РЅРёСЏ РґРѕ СЃР»РµРґСѓСЋС‰РµР№ РёРЅРІРµСЂСЃРёРё (РІ СЃРµРєСѓРЅРґР°С…):
    state.interval = static_cast<float>(rand() % 5 + 2);   // 2-7
 }

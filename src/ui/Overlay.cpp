@@ -12,24 +12,24 @@ Overlay::Overlay(sf::RenderWindow& window, const sf::Font& font,
 	m_title.setCharacterSize(72);
 	m_title.setFillColor(sf::Color::White);
 
-	// Центр экрана для центрирования текста и кнопок:
+	// Р¦РµРЅС‚СЂ СЌРєСЂР°РЅР° РґР»СЏ С†РµРЅС‚СЂРёСЂРѕРІР°РЅРёСЏ С‚РµРєСЃС‚Р° Рё РєРЅРѕРїРѕРє:
 	centerScreen = (window.getSize().x / 2) - 100;
 	m_title.setPosition(centerScreen, 200);
 }
 
 
 void Overlay::handleEvent(const sf::Event& event) {
-	// Если это не нажатие на ЛКМ то закрываем функцию:
+	// Р•СЃР»Рё СЌС‚Рѕ РЅРµ РЅР°Р¶Р°С‚РёРµ РЅР° Р›РљРњ С‚Рѕ Р·Р°РєСЂС‹РІР°РµРј С„СѓРЅРєС†РёСЋ:
 	if (event.type != sf::Event::MouseButtonPressed
 		|| event.mouseButton.button != sf::Mouse::Left)
 		return;
 
-	// Получаем координаты мыши в момент нажатия клавиши:
+	// РџРѕР»СѓС‡Р°РµРј РєРѕРѕСЂРґРёРЅР°С‚С‹ РјС‹С€Рё РІ РјРѕРјРµРЅС‚ РЅР°Р¶Р°С‚РёСЏ РєР»Р°РІРёС€Рё:
 	sf::Vector2f mouse = m_window.mapPixelToCoords(
 		{ event.mouseButton.x, event.mouseButton.y }
 	);
 
-	// Если нажатие было на территории кнопок:
+	// Р•СЃР»Рё РЅР°Р¶Р°С‚РёРµ Р±С‹Р»Рѕ РЅР° С‚РµСЂСЂРёС‚РѕСЂРёРё РєРЅРѕРїРѕРє:
 	for (auto& b : buttons) {
 		b.handleEvent(mouse);
 	}
@@ -67,8 +67,8 @@ void Overlay::reset() {
 }
 
 int Overlay::addLabel(const std::string& text, unsigned int size, sf::Color color, sf::Vector2f pos) {
-	// Временный объект для перемещения внутрь вектора Label.
-	// Когда реализую класс Label, изменю создание и добавление через emplace_back().
+	// Р’СЂРµРјРµРЅРЅС‹Р№ РѕР±СЉРµРєС‚ РґР»СЏ РїРµСЂРµРјРµС‰РµРЅРёСЏ РІРЅСѓС‚СЂСЊ РІРµРєС‚РѕСЂР° Label.
+	// РљРѕРіРґР° СЂРµР°Р»РёР·СѓСЋ РєР»Р°СЃСЃ Label, РёР·РјРµРЅСЋ СЃРѕР·РґР°РЅРёРµ Рё РґРѕР±Р°РІР»РµРЅРёРµ С‡РµСЂРµР· emplace_back().
 	sf::Text temp;
 	temp.setFont(m_font);
 	temp.setString(text);

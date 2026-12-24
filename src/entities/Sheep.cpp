@@ -2,7 +2,7 @@
 #include <algorithm>
 #include <cmath>
 #include <string>
-#include <iostream>		// для отладки
+#include <iostream>		// РґР»СЏ РѕС‚Р»Р°РґРєРё
 
 
 void Sheep::walkMove(const float dt) {
@@ -16,54 +16,54 @@ void Sheep::runMove(const float dt){
 
 
 void Sheep::checkRadius(const sf::Vector2f& playerPosition, const float playerRadius) {
-	// Вектор от овцы к игроку:
+	// Р’РµРєС‚РѕСЂ РѕС‚ РѕРІС†С‹ Рє РёРіСЂРѕРєСѓ:
 	sf::Vector2f toPlayer = playerPosition - collider.getPosition();
 	float dist = math::lengthVector(toPlayer);
 
-	// Если игрок далеко, то завершаем функцию:
+	// Р•СЃР»Рё РёРіСЂРѕРє РґР°Р»РµРєРѕ, С‚Рѕ Р·Р°РІРµСЂС€Р°РµРј С„СѓРЅРєС†РёСЋ:
 	if (dist > panicRadius + playerRadius)
 		return;
 
-	state = ACTIVE;	// Переключаем состояние.
+	state = ACTIVE;	// РџРµСЂРµРєР»СЋС‡Р°РµРј СЃРѕСЃС‚РѕСЏРЅРёРµ.
 	
-	// Если овца имеет атрибут Angry, то бежим за Игроком:
+	// Р•СЃР»Рё РѕРІС†Р° РёРјРµРµС‚ Р°С‚СЂРёР±СѓС‚ Angry, С‚Рѕ Р±РµР¶РёРј Р·Р° РРіСЂРѕРєРѕРј:
 	if (isAngry) {
 		desiredDir = math::normalizeVector(toPlayer);
 	}
 	else {
-		// Иначе убегаем В ПРОТИВОПОЛОЖНУЮ сторону:
+		// РРЅР°С‡Рµ СѓР±РµРіР°РµРј Р’ РџР РћРўРР’РћРџРћР›РћР–РќРЈР® СЃС‚РѕСЂРѕРЅСѓ:
 		desiredDir = math::normalizeVector(-toPlayer);
 	}
 }
 
 
 void Sheep::onCollision(Entity& other) {
-	// Вектор от центра другой сущности к центру овцы. Задаёт направление выталкивания:
+	// Р’РµРєС‚РѕСЂ РѕС‚ С†РµРЅС‚СЂР° РґСЂСѓРіРѕР№ СЃСѓС‰РЅРѕСЃС‚Рё Рє С†РµРЅС‚СЂСѓ РѕРІС†С‹. Р—Р°РґР°С‘С‚ РЅР°РїСЂР°РІР»РµРЅРёРµ РІС‹С‚Р°Р»РєРёРІР°РЅРёСЏ:
 	sf::Vector2f delta = collider.getPosition() - other.getPosition();
-	float dist = math::lengthVector(delta);	// Расстояние между центрами коллайдеров 
+	float dist = math::lengthVector(delta);	// Р Р°СЃСЃС‚РѕСЏРЅРёРµ РјРµР¶РґСѓ С†РµРЅС‚СЂР°РјРё РєРѕР»Р»Р°Р№РґРµСЂРѕРІ 
 
-	// Минимальное Расстояние без пересечения:
+	// РњРёРЅРёРјР°Р»СЊРЅРѕРµ Р Р°СЃСЃС‚РѕСЏРЅРёРµ Р±РµР· РїРµСЂРµСЃРµС‡РµРЅРёСЏ:
 	float minDist = collider.getRadius() + other.getColliderRadius();
-	if (dist >= minDist) return;	// Не пересекаются.
+	if (dist >= minDist) return;	// РќРµ РїРµСЂРµСЃРµРєР°СЋС‚СЃСЏ.
 
-	sf::Vector2f n = sf::Vector2f{ 1.f, 0.f };	// Направление по умолчанию.
-	// Если центры совпали, направление выбираем произвольно:
+	sf::Vector2f n = sf::Vector2f{ 1.f, 0.f };	// РќР°РїСЂР°РІР»РµРЅРёРµ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ.
+	// Р•СЃР»Рё С†РµРЅС‚СЂС‹ СЃРѕРІРїР°Р»Рё, РЅР°РїСЂР°РІР»РµРЅРёРµ РІС‹Р±РёСЂР°РµРј РїСЂРѕРёР·РІРѕР»СЊРЅРѕ:
 	if (dist > 0.001f) {
 		n = delta / dist;
 	}
-	float overlap = minDist - dist;	// Глубина пересечения.
+	float overlap = minDist - dist;	// Р“Р»СѓР±РёРЅР° РїРµСЂРµСЃРµС‡РµРЅРёСЏ.
 
-	// Овца с овцой делят выталкивание пополам, остальных выталкиваем полностью:
+	// РћРІС†Р° СЃ РѕРІС†РѕР№ РґРµР»СЏС‚ РІС‹С‚Р°Р»РєРёРІР°РЅРёРµ РїРѕРїРѕР»Р°Рј, РѕСЃС‚Р°Р»СЊРЅС‹С… РІС‹С‚Р°Р»РєРёРІР°РµРј РїРѕР»РЅРѕСЃС‚СЊСЋ:
 	float share = 1.f;
 	if (other.getEntityType() == EntityType::Sheep)
 		share = 0.5f;
 
-	move(n * (overlap * share));	// Сдвигаем овцу вдоль направления на её долю пересечения.
+	move(n * (overlap * share));	// РЎРґРІРёРіР°РµРј РѕРІС†Сѓ РІРґРѕР»СЊ РЅР°РїСЂР°РІР»РµРЅРёСЏ РЅР° РµС‘ РґРѕР»СЋ РїРµСЂРµСЃРµС‡РµРЅРёСЏ.
 }
 
 
 void Sheep::setIdle() {
-	stateDuration = 0.5f + (rand() % 150) / 100.f; // 0.5–2 сек
+	stateDuration = 0.5f + (rand() % 150) / 100.f; // 0.5вЂ“2 СЃРµРє
 	stateTimer = 0.f;
 	state = States::IDLE;
 }
@@ -76,11 +76,11 @@ void Sheep::setRandomWalk() {
 //	};
 //	direction = math::normalizeVector(direction);
 
-	float angle = (rand() % 6283) / 1000.f;	// Случайный угол, чтобы движения были более разнообразными.
-	direction = {math::fromAngle(angle)};		// Превращаем угол в вектор.
+	float angle = (rand() % 6283) / 1000.f;	// РЎР»СѓС‡Р°Р№РЅС‹Р№ СѓРіРѕР», С‡С‚РѕР±С‹ РґРІРёР¶РµРЅРёСЏ Р±С‹Р»Рё Р±РѕР»РµРµ СЂР°Р·РЅРѕРѕР±СЂР°Р·РЅС‹РјРё.
+	direction = {math::fromAngle(angle)};		// РџСЂРµРІСЂР°С‰Р°РµРј СѓРіРѕР» РІ РІРµРєС‚РѕСЂ.
 
-	// случайная длительность движения
-	stateDuration = 1.f + (rand() % 200) / 100.f; // 1–3 сек
+	// СЃР»СѓС‡Р°Р№РЅР°СЏ РґР»РёС‚РµР»СЊРЅРѕСЃС‚СЊ РґРІРёР¶РµРЅРёСЏ
+	stateDuration = 1.f + (rand() % 200) / 100.f; // 1вЂ“3 СЃРµРє
 	stateTimer = 0.f;
 
 	state = WALK;
@@ -100,7 +100,7 @@ std::string Sheep::randomName() {
 		"mizn", "wasu", "dery", "dova"
 	};
 
-	// Возвращаем любое другое имя кроме дова:
+	// Р’РѕР·РІСЂР°С‰Р°РµРј Р»СЋР±РѕРµ РґСЂСѓРіРѕРµ РёРјСЏ РєСЂРѕРјРµ РґРѕРІР°:
 	return names[rand() % 15];
 }
 
@@ -130,17 +130,17 @@ void Sheep::updateWalk(const float dt) {
 
 
 void Sheep::checkActiveEnd(const GameContext& context) {
-	// Получаем растояние до игрока:
+	// РџРѕР»СѓС‡Р°РµРј СЂР°СЃС‚РѕСЏРЅРёРµ РґРѕ РёРіСЂРѕРєР°:
 	float dist = math::lengthVector(context.playerPosition - collider.getPosition());
 
-	// Eсли игрок далеко, возвращаемся в обычное поведение:
+	// EСЃР»Рё РёРіСЂРѕРє РґР°Р»РµРєРѕ, РІРѕР·РІСЂР°С‰Р°РµРјСЃСЏ РІ РѕР±С‹С‡РЅРѕРµ РїРѕРІРµРґРµРЅРёРµ:
 	if (dist > panicRadius * activeEndK)
 		setIdle();
 }
 
 
 SteerInput Sheep::makeSteerInput() const {
-	// Порядок как в SteerInput: pos, currentDir, desired, radius, isAngry.
+	// РџРѕСЂСЏРґРѕРє РєР°Рє РІ SteerInput: pos, currentDir, desired, radius, isAngry.
 	return { collider.getPosition(), direction, desiredDir, collider.getRadius(), isAngry };
 }
 
@@ -150,9 +150,9 @@ bool Sheep::hasActiveState() const {	return (state == States::ACTIVE);	}
 
 void Sheep::_drawDebug(sf::RenderTarget& target) const {
 	Entity::_drawDebug(target);
-	_drawDebugCircle(target, panicRadius, sf::Color::Red);		// Отрисовка радиуса паники.
+	_drawDebugCircle(target, panicRadius, sf::Color::Red);		// РћС‚СЂРёСЃРѕРІРєР° СЂР°РґРёСѓСЃР° РїР°РЅРёРєРё.
 
-	// Линии выбора направления (данные есть только у активных овец):
+	// Р›РёРЅРёРё РІС‹Р±РѕСЂР° РЅР°РїСЂР°РІР»РµРЅРёСЏ (РґР°РЅРЅС‹Рµ РµСЃС‚СЊ С‚РѕР»СЊРєРѕ Сѓ Р°РєС‚РёРІРЅС‹С… РѕРІРµС†):
 	if (hasActiveState())
 		steering.drawDebug(target);
 }
@@ -178,7 +178,7 @@ std::string Sheep::getName() const { return name; }
 
 void Sheep::update(const GameContext& context) {	
 	checkRadius(context.playerPosition, context.playerRadius);
-	updateAnimation(context.dt);		// Логика анимаций и изменение масштаба спрайта под них.
+	updateAnimation(context.dt);		// Р›РѕРіРёРєР° Р°РЅРёРјР°С†РёР№ Рё РёР·РјРµРЅРµРЅРёРµ РјР°СЃС€С‚Р°Р±Р° СЃРїСЂР°Р№С‚Р° РїРѕРґ РЅРёС….
 
 	stateTimer += context.dt;
 	switch (state) {
@@ -189,8 +189,8 @@ void Sheep::update(const GameContext& context) {
 		updateWalk(context.dt);
 		break;
 	case Sheep::ACTIVE:
-		direction = steering.update(makeSteerInput(), context);	// Обновляем направление.
-		updateActive(context);		// Индивидуальное поведение у различных типов овец.
+		direction = steering.update(makeSteerInput(), context);	// РћР±РЅРѕРІР»СЏРµРј РЅР°РїСЂР°РІР»РµРЅРёРµ.
+		updateActive(context);		// РРЅРґРёРІРёРґСѓР°Р»СЊРЅРѕРµ РїРѕРІРµРґРµРЅРёРµ Сѓ СЂР°Р·Р»РёС‡РЅС‹С… С‚РёРїРѕРІ РѕРІРµС†.
 		checkActiveEnd(context);
 		break;
 	}

@@ -19,11 +19,11 @@ void Button::handleEvent(sf::Vector2f mouse) {
 
 
 void Button::update(const sf::Vector2f& mouse) {
-	// Когда курсор наведён на кнопку:
+	// РљРѕРіРґР° РєСѓСЂСЃРѕСЂ РЅР°РІРµРґС‘РЅ РЅР° РєРЅРѕРїРєСѓ:
 	if (btn.getGlobalBounds().contains(mouse)) {
 		btn.setFillColor(clrHover);
 	}
-	// Когда курсор НЕ наведён на кнопку (обычное состояние кнопки):
+	// РљРѕРіРґР° РєСѓСЂСЃРѕСЂ РќР• РЅР°РІРµРґС‘РЅ РЅР° РєРЅРѕРїРєСѓ (РѕР±С‹С‡РЅРѕРµ СЃРѕСЃС‚РѕСЏРЅРёРµ РєРЅРѕРїРєРё):
 	else {
 		btn.setFillColor(clr);
 	}

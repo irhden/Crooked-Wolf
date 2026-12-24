@@ -1,5 +1,5 @@
 #include <memory>
-#include <iostream>  // Для отладки и вывода в консоль.
+#include <iostream>  // Р”Р»СЏ РѕС‚Р»Р°РґРєРё Рё РІС‹РІРѕРґР° РІ РєРѕРЅСЃРѕР»СЊ.
 
 #include "Crooked Wolf/core/Game.h"
 #include "Crooked Wolf/core/GameStats.h"
@@ -17,7 +17,7 @@ Game::Game() :
    gameOverMenu(window, font)
 {
    srand(int(time(nullptr)));   
-   loadAssets();  // Загрузка текстур и шрифтов.
+   loadAssets();  // Р—Р°РіСЂСѓР·РєР° С‚РµРєСЃС‚СѓСЂ Рё С€СЂРёС„С‚РѕРІ.
    initEntities();
 }
 
@@ -25,7 +25,7 @@ Game::Game() :
 void Game::run() {
    srand(int(time(nullptr)));
 
-   // Основной игровой цикл:
+   // РћСЃРЅРѕРІРЅРѕР№ РёРіСЂРѕРІРѕР№ С†РёРєР»:
    while (window.isOpen()) {
       processEvents();
       update();
@@ -38,26 +38,26 @@ void Game::processEvents() {
    sf::Event event;
 
    while (window.pollEvent(event)) {
-      // Закрытие окна:
+      // Р—Р°РєСЂС‹С‚РёРµ РѕРєРЅР°:
       if (event.type == sf::Event::Closed)
          window.close();
 
-      // Обработка нажатых клавиш:
+      // РћР±СЂР°Р±РѕС‚РєР° РЅР°Р¶Р°С‚С‹С… РєР»Р°РІРёС€:
       if (event.type == sf::Event::KeyPressed) {
-         // Если нажали на клавишу ESCAPE:
+         // Р•СЃР»Рё РЅР°Р¶Р°Р»Рё РЅР° РєР»Р°РІРёС€Сѓ ESCAPE:
          if (event.key.code == sf::Keyboard::Escape) { 
             togglePause(); 
          }
       }
 
-      // Обработка события под текущее состояние игры:
+      // РћР±СЂР°Р±РѕС‚РєР° СЃРѕР±С‹С‚РёСЏ РїРѕРґ С‚РµРєСѓС‰РµРµ СЃРѕСЃС‚РѕСЏРЅРёРµ РёРіСЂС‹:
       handleStateEvent(event);
    }
 }
 
 
 void Game::handleStateEvent(const sf::Event& event) {
-   // В зависимости от состояния игры, запускаем нужный Обработчик событий:
+   // Р’ Р·Р°РІРёСЃРёРјРѕСЃС‚Рё РѕС‚ СЃРѕСЃС‚РѕСЏРЅРёСЏ РёРіСЂС‹, Р·Р°РїСѓСЃРєР°РµРј РЅСѓР¶РЅС‹Р№ РћР±СЂР°Р±РѕС‚С‡РёРє СЃРѕР±С‹С‚РёР№:
    switch (state) {
    case GameState::Playing:
       // Nothing yet.
@@ -90,16 +90,16 @@ void Game::update() {
 void Game::render() {
    window.clear();
 
-   // Рендер (Отрисовка):
-   window.draw(background);         // Отрисовка фона.
-   entityManager.render(window);    // Отрисовка всех существ.
+   // Р РµРЅРґРµСЂ (РћС‚СЂРёСЃРѕРІРєР°):
+   window.draw(background);         // РћС‚СЂРёСЃРѕРІРєР° С„РѕРЅР°.
+   entityManager.render(window);    // РћС‚СЂРёСЃРѕРІРєР° РІСЃРµС… СЃСѓС‰РµСЃС‚РІ.
 
-   // Отладочная отрисовка:
+   // РћС‚Р»Р°РґРѕС‡РЅР°СЏ РѕС‚СЂРёСЃРѕРІРєР°:
    if (_isDebug) {
       entityManager.renderDebug(window);
    }
 
-   // Отрисовка интерфейса под состояние игры:
+   // РћС‚СЂРёСЃРѕРІРєР° РёРЅС‚РµСЂС„РµР№СЃР° РїРѕРґ СЃРѕСЃС‚РѕСЏРЅРёРµ РёРіСЂС‹:
    switch (state) {
    case GameState::Playing:
       hud.render(window);
@@ -117,57 +117,57 @@ void Game::render() {
 
 
 void Game::restartGame() {
-   // Сбрасываем игровое время
+   // РЎР±СЂР°СЃС‹РІР°РµРј РёРіСЂРѕРІРѕРµ РІСЂРµРјСЏ
    gameTime = 0.f;
 
-   // Сбрасываем difficulty
+   // РЎР±СЂР°СЃС‹РІР°РµРј difficulty
    context.difficultyMult = 1.f;
 
-   // Перезапускаем clock
+   // РџРµСЂРµР·Р°РїСѓСЃРєР°РµРј clock
    clock.restart();
 
    inversionSystem.reset();
 
    sheepSpawner.reset();
 
-   // Удаляем старые сущности
+   // РЈРґР°Р»СЏРµРј СЃС‚Р°СЂС‹Рµ СЃСѓС‰РЅРѕСЃС‚Рё
    entityManager.clear();
 
-   // Создаём нового игрока и начальные сущности
+   // РЎРѕР·РґР°С‘Рј РЅРѕРІРѕРіРѕ РёРіСЂРѕРєР° Рё РЅР°С‡Р°Р»СЊРЅС‹Рµ СЃСѓС‰РЅРѕСЃС‚Рё
    initEntities();
 
-   // Сбрасываем меню смерти
+   // РЎР±СЂР°СЃС‹РІР°РµРј РјРµРЅСЋ СЃРјРµСЂС‚Рё
    gameOverMenu.reset();
 
-   // Возвращаемся в игру
+   // Р’РѕР·РІСЂР°С‰Р°РµРјСЃСЏ РІ РёРіСЂСѓ
    state = GameState::Playing;
 }
 
 
-///////  ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ:    ///////  
+///////  Р’РЎРџРћРњРћР“РђРўР•Р›Р¬РќР«Р• Р¤РЈРќРљР¦РР:    ///////  
 
 void Game::loadAssets() {
-   // Загрузка текстур Фона:
-   textures.load("background", "background.png");    // Фон.
+   // Р—Р°РіСЂСѓР·РєР° С‚РµРєСЃС‚СѓСЂ Р¤РѕРЅР°:
+   textures.load("background", "background.png");    // Р¤РѕРЅ.
    
-   // Загрузка текстур Игрока:
-   textures.load("grey_wolf_idle", "wolves/grey_wolf/grey_wolf_idle.png");    // В покое.
-   textures.load("grey_wolf_walk", "wolves/grey_wolf/grey_wolf_walk.png");    // В движении.
-   textures.load("grey_wolf_attack", "wolves/grey_wolf/grey_wolf_attack.png");  // Атакует.
-   textures.load("grey_wolf_dead", "wolves/grey_wolf/grey_wolf_dead.png");    // Умирает.
+   // Р—Р°РіСЂСѓР·РєР° С‚РµРєСЃС‚СѓСЂ РРіСЂРѕРєР°:
+   textures.load("grey_wolf_idle", "wolves/grey_wolf/grey_wolf_idle.png");    // Р’ РїРѕРєРѕРµ.
+   textures.load("grey_wolf_walk", "wolves/grey_wolf/grey_wolf_walk.png");    // Р’ РґРІРёР¶РµРЅРёРё.
+   textures.load("grey_wolf_attack", "wolves/grey_wolf/grey_wolf_attack.png");  // РђС‚Р°РєСѓРµС‚.
+   textures.load("grey_wolf_dead", "wolves/grey_wolf/grey_wolf_dead.png");    // РЈРјРёСЂР°РµС‚.
 
-   // Загрузка текстур Овец:
-   textures.load("sheep", "sheep/sheep.png");               // Обычная.
-   textures.load("sheepbell", "sheep/sheepbell.png");       // С колокольчиком.
-   textures.load("sheepcowboy", "sheep/sheepcowboy.png");   // Ковбой.
-   textures.load("sheepdova", "sheep/sheepdova.png");       // Редкая Дова.
-   textures.load("sheepfall", "sheep/sheepfall.png");       // Осенняя.
+   // Р—Р°РіСЂСѓР·РєР° С‚РµРєСЃС‚СѓСЂ РћРІРµС†:
+   textures.load("sheep", "sheep/sheep.png");               // РћР±С‹С‡РЅР°СЏ.
+   textures.load("sheepbell", "sheep/sheepbell.png");       // РЎ РєРѕР»РѕРєРѕР»СЊС‡РёРєРѕРј.
+   textures.load("sheepcowboy", "sheep/sheepcowboy.png");   // РљРѕРІР±РѕР№.
+   textures.load("sheepdova", "sheep/sheepdova.png");       // Р РµРґРєР°СЏ Р”РѕРІР°.
+   textures.load("sheepfall", "sheep/sheepfall.png");       // РћСЃРµРЅРЅСЏСЏ.
 
 
-   // Установка текстур:
-   background.setTexture(textures.get("background"));    // Фон.
+   // РЈСЃС‚Р°РЅРѕРІРєР° С‚РµРєСЃС‚СѓСЂ:
+   background.setTexture(textures.get("background"));    // Р¤РѕРЅ.
 
-   // Масштабирование фона под размер окна:
+   // РњР°СЃС€С‚Р°Р±РёСЂРѕРІР°РЅРёРµ С„РѕРЅР° РїРѕРґ СЂР°Р·РјРµСЂ РѕРєРЅР°:
    sf::Vector2u textureSize = textures.get("background").getSize();
    background.setScale(
       (float)windowSizeX / textureSize.x,
@@ -189,14 +189,14 @@ sf::Font Game::loadFont(const std::string& path) {
 
 
 void Game::initEntities() {
-   // Чуть позже перенесу:
+   // Р§СѓС‚СЊ РїРѕР·Р¶Рµ РїРµСЂРµРЅРµСЃСѓ:
    EntityConfig playerConfig = createPlayerConfig();
    AnimationConfig playerAnimationCfg = createPlayerAnimationConfig();
 
-   // Добавление Игрока в менеджер существ:
+   // Р”РѕР±Р°РІР»РµРЅРёРµ РРіСЂРѕРєР° РІ РјРµРЅРµРґР¶РµСЂ СЃСѓС‰РµСЃС‚РІ:
    entityManager.add(
       std::make_unique<Player>(
-         sf::Vector2f(windowSizeX / 2, windowSizeY / 2),  // позицию Игрока выставляем по середине экрана;
+         sf::Vector2f(windowSizeX / 2, windowSizeY / 2),  // РїРѕР·РёС†РёСЋ РРіСЂРѕРєР° РІС‹СЃС‚Р°РІР»СЏРµРј РїРѕ СЃРµСЂРµРґРёРЅРµ СЌРєСЂР°РЅР°;
          playerConfig,
          playerAnimationCfg
       )
@@ -205,7 +205,7 @@ void Game::initEntities() {
 
 
 EntityConfig Game::createPlayerConfig() {
-   // Характеристики для Игрока:
+   // РҐР°СЂР°РєС‚РµСЂРёСЃС‚РёРєРё РґР»СЏ РРіСЂРѕРєР°:
    EntityConfig playerConfig;
 
    playerConfig.maxHealth = 100.f;
@@ -220,13 +220,13 @@ EntityConfig Game::createPlayerConfig() {
 AnimationConfig Game::createPlayerAnimationConfig() {
    AnimationConfig config;
 
-   // Текстуры:
+   // РўРµРєСЃС‚СѓСЂС‹:
    config.idleTexture = &textures.get("grey_wolf_idle");
    config.moveTexture = &textures.get("grey_wolf_walk");
    config.attackTexture = &textures.get("grey_wolf_attack");
    config.deathTexture = &textures.get("grey_wolf_dead");
 
-   // Включение эффектов при движении:
+   // Р’РєР»СЋС‡РµРЅРёРµ СЌС„С„РµРєС‚РѕРІ РїСЂРё РґРІРёР¶РµРЅРёРё:
    config.moveEffects = {
       AnimationConfig::AnimationEffect::Pulse
    };
@@ -236,25 +236,25 @@ AnimationConfig Game::createPlayerAnimationConfig() {
 
 
 void Game::updateGameContext() {
-   // Заполняем GameContext, для работы с данными внутри других классов:
+   // Р—Р°РїРѕР»РЅСЏРµРј GameContext, РґР»СЏ СЂР°Р±РѕС‚С‹ СЃ РґР°РЅРЅС‹РјРё РІРЅСѓС‚СЂРё РґСЂСѓРіРёС… РєР»Р°СЃСЃРѕРІ:
    context.dt = clock.restart().asSeconds();
    context.difficultyMult += context.dt * (0.01f);
    gameTime += context.dt;
-   context.windowSize = window.getSize();       // На случай, если размер окна будет изменён.
+   context.windowSize = window.getSize();       // РќР° СЃР»СѓС‡Р°Р№, РµСЃР»Рё СЂР°Р·РјРµСЂ РѕРєРЅР° Р±СѓРґРµС‚ РёР·РјРµРЅС‘РЅ.
 
-   // Обновляем данные для системы инверсии:
+   // РћР±РЅРѕРІР»СЏРµРј РґР°РЅРЅС‹Рµ РґР»СЏ СЃРёСЃС‚РµРјС‹ РёРЅРІРµСЂСЃРёРё:
    inversionSystem.update(context.dt);
    context.inversion = inversionSystem.getState();
 
-   // Для координации Ботов:
+   // Р”Р»СЏ РєРѕРѕСЂРґРёРЅР°С†РёРё Р‘РѕС‚РѕРІ:
    Entity* player = entityManager.getByType(EntityType::Player);
    context.playerPosition = player->getPosition();
    context.playerRadius = player->getColliderRadius();
 
-   // Список позиций пересобираем каждый кадр (дабы избежать дубликатов и неактуальные данные):
+   // РЎРїРёСЃРѕРє РїРѕР·РёС†РёР№ РїРµСЂРµСЃРѕР±РёСЂР°РµРј РєР°Р¶РґС‹Р№ РєР°РґСЂ (РґР°Р±С‹ РёР·Р±РµР¶Р°С‚СЊ РґСѓР±Р»РёРєР°С‚РѕРІ Рё РЅРµР°РєС‚СѓР°Р»СЊРЅС‹Рµ РґР°РЅРЅС‹Рµ):
    context.sheepPositions.clear();
 
-   // Получаем текущее расположение каждой овцы, для логики обхода (дабы овцы обходили друг друга):
+   // РџРѕР»СѓС‡Р°РµРј С‚РµРєСѓС‰РµРµ СЂР°СЃРїРѕР»РѕР¶РµРЅРёРµ РєР°Р¶РґРѕР№ РѕРІС†С‹, РґР»СЏ Р»РѕРіРёРєРё РѕР±С…РѕРґР° (РґР°Р±С‹ РѕРІС†С‹ РѕР±С…РѕРґРёР»Рё РґСЂСѓРі РґСЂСѓРіР°):
    for (auto& e : entityManager.getAll()) {
       if (e->getEntityType() == EntityType::Sheep) {
          context.sheepPositions.push_back(e->getPosition());
@@ -271,17 +271,17 @@ void Game::updateEntities() {
       player->applyInput(input);
    }
 
-   // Логика сущностей:
+   // Р›РѕРіРёРєР° СЃСѓС‰РЅРѕСЃС‚РµР№:
    sheepSpawner.update(entityManager, context);
    entityManager.update(context);
 
-   // Проверяем жив ли игрок, если нет - меняем состояние игры на GameOver:
+   // РџСЂРѕРІРµСЂСЏРµРј Р¶РёРІ Р»Рё РёРіСЂРѕРє, РµСЃР»Рё РЅРµС‚ - РјРµРЅСЏРµРј СЃРѕСЃС‚РѕСЏРЅРёРµ РёРіСЂС‹ РЅР° GameOver:
    checkGameOver();
 }
 
 
 void Game::updateUI() {
-   // Обновление интерфейса:
+   // РћР±РЅРѕРІР»РµРЅРёРµ РёРЅС‚РµСЂС„РµР№СЃР°:
    Entity* playerEntity = entityManager.getByType(EntityType::Player);
 
    if (playerEntity) {
@@ -299,17 +299,17 @@ void Game::updatePlaying() {
 
 
 void Game::updatePaused() {
-   // Обработка событий во время экрана паузы:
+   // РћР±СЂР°Р±РѕС‚РєР° СЃРѕР±С‹С‚РёР№ РІРѕ РІСЂРµРјСЏ СЌРєСЂР°РЅР° РїР°СѓР·С‹:
    pauseMenu.update();
 
-   // Если была нажата кнопка Продолжить в меню Паузы, тогда меняем состояние игры и сбрасываем время:
+   // Р•СЃР»Рё Р±С‹Р»Р° РЅР°Р¶Р°С‚Р° РєРЅРѕРїРєР° РџСЂРѕРґРѕР»Р¶РёС‚СЊ РІ РјРµРЅСЋ РџР°СѓР·С‹, С‚РѕРіРґР° РјРµРЅСЏРµРј СЃРѕСЃС‚РѕСЏРЅРёРµ РёРіСЂС‹ Рё СЃР±СЂР°СЃС‹РІР°РµРј РІСЂРµРјСЏ:
    if (pauseMenu.wantsContinue()) {
       state = GameState::Playing;
-      clock.restart();  // Чтобы после паузы, не было резкого перехода.
+      clock.restart();  // Р§С‚РѕР±С‹ РїРѕСЃР»Рµ РїР°СѓР·С‹, РЅРµ Р±С‹Р»Рѕ СЂРµР·РєРѕРіРѕ РїРµСЂРµС…РѕРґР°.
       pauseMenu.reset();
    }
 
-   // Если была нажата кнопка Выйти в меню Паузы, тогда закрываем окно:
+   // Р•СЃР»Рё Р±С‹Р»Р° РЅР°Р¶Р°С‚Р° РєРЅРѕРїРєР° Р’С‹Р№С‚Рё РІ РјРµРЅСЋ РџР°СѓР·С‹, С‚РѕРіРґР° Р·Р°РєСЂС‹РІР°РµРј РѕРєРЅРѕ:
    if (pauseMenu.wantsExit()) {
       window.close();
    }
@@ -319,12 +319,12 @@ void Game::updatePaused() {
 void Game::updateGameOver() {
    gameOverMenu.update();
 
-   // Если была нажата кнопка Рестарт в меню Проигрыша, тогда презапускаем игру:
+   // Р•СЃР»Рё Р±С‹Р»Р° РЅР°Р¶Р°С‚Р° РєРЅРѕРїРєР° Р РµСЃС‚Р°СЂС‚ РІ РјРµРЅСЋ РџСЂРѕРёРіСЂС‹С€Р°, С‚РѕРіРґР° РїСЂРµР·Р°РїСѓСЃРєР°РµРј РёРіСЂСѓ:
    if (gameOverMenu.wantsRestart()) {
       restartGame();
    }
 
-   // Если была нажата кнопка Выйти в меню Проигрыша, тогда закрываем окно:
+   // Р•СЃР»Рё Р±С‹Р»Р° РЅР°Р¶Р°С‚Р° РєРЅРѕРїРєР° Р’С‹Р№С‚Рё РІ РјРµРЅСЋ РџСЂРѕРёРіСЂС‹С€Р°, С‚РѕРіРґР° Р·Р°РєСЂС‹РІР°РµРј РѕРєРЅРѕ:
    if (gameOverMenu.wantsExit()) {
       window.close();
    }
@@ -334,7 +334,7 @@ void Game::updateGameOver() {
 void Game::checkGameOver() {
    Entity* player = entityManager.getByType(EntityType::Player);
   
-   // Проверяем состояние Игрока, и если он мёртв, то собираем статистику за игру + меняем состояние игры:
+   // РџСЂРѕРІРµСЂСЏРµРј СЃРѕСЃС‚РѕСЏРЅРёРµ РРіСЂРѕРєР°, Рё РµСЃР»Рё РѕРЅ РјС‘СЂС‚РІ, С‚Рѕ СЃРѕР±РёСЂР°РµРј СЃС‚Р°С‚РёСЃС‚РёРєСѓ Р·Р° РёРіСЂСѓ + РјРµРЅСЏРµРј СЃРѕСЃС‚РѕСЏРЅРёРµ РёРіСЂС‹:
    if (!(player && player->isAlive())) {
       state = GameState::GameOver;
       gameOverMenu.setStats(getGameStats());
@@ -343,15 +343,15 @@ void Game::checkGameOver() {
 
 
 void Game::togglePause() {
-   // Если играли, то ставим на паузу:
+   // Р•СЃР»Рё РёРіСЂР°Р»Рё, С‚Рѕ СЃС‚Р°РІРёРј РЅР° РїР°СѓР·Сѓ:
    if (state == GameState::Playing) {
       state = GameState::Paused;
    }
 
-   //Если уже было на паузе, тогда отменяем её:
+   //Р•СЃР»Рё СѓР¶Рµ Р±С‹Р»Рѕ РЅР° РїР°СѓР·Рµ, С‚РѕРіРґР° РѕС‚РјРµРЅСЏРµРј РµС‘:
    else if (state == GameState::Paused) {
       state = GameState::Playing;
-      clock.restart();        // Сбрасываем время после паузы, чтобы delta не было большим.
+      clock.restart();        // РЎР±СЂР°СЃС‹РІР°РµРј РІСЂРµРјСЏ РїРѕСЃР»Рµ РїР°СѓР·С‹, С‡С‚РѕР±С‹ delta РЅРµ Р±С‹Р»Рѕ Р±РѕР»СЊС€РёРј.
    }
 }
 

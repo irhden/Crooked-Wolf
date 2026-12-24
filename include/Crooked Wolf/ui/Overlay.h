@@ -17,13 +17,13 @@ protected:
    const sf::Font& m_font;
    
    sf::Text m_title;
-   std::vector<sf::Text> labels; // Потом реализую класс Label.
+   std::vector<sf::Text> labels; // РџРѕС‚РѕРј СЂРµР°Р»РёР·СѓСЋ РєР»Р°СЃСЃ Label.
    std::vector<Button> buttons;
    float centerScreen = 0.f;
 
-   // Возвращает индекс текста, чтобы можно было обращаться к элементу:
+   // Р’РѕР·РІСЂР°С‰Р°РµС‚ РёРЅРґРµРєСЃ С‚РµРєСЃС‚Р°, С‡С‚РѕР±С‹ РјРѕР¶РЅРѕ Р±С‹Р»Рѕ РѕР±СЂР°С‰Р°С‚СЊСЃСЏ Рє СЌР»РµРјРµРЅС‚Сѓ:
    int addLabel(const std::string& text, unsigned int size, sf::Color color, sf::Vector2f pos);
 
-   // Возвращает индекс кнопки, чтобы можно было обращаться к элементу:
+   // Р’РѕР·РІСЂР°С‰Р°РµС‚ РёРЅРґРµРєСЃ РєРЅРѕРїРєРё, С‡С‚РѕР±С‹ РјРѕР¶РЅРѕ Р±С‹Р»Рѕ РѕР±СЂР°С‰Р°С‚СЊСЃСЏ Рє СЌР»РµРјРµРЅС‚Сѓ:
    int addButton(const std::string& text, unsigned int size, sf::Color color, sf::Color hover, sf::Vector2f pos);
 };

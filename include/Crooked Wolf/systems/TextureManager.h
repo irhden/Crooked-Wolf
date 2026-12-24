@@ -7,8 +7,8 @@
 class TextureManager {
 private:
    std::unordered_map<std::string, sf::Texture> textures;
-   sf::Texture missingTexture;                        // Заглушка пропавших текстур.
-   std::unordered_set<std::string> reportedMissing;   // Чтобы не спамить в консоль каждый кадр.
+   sf::Texture missingTexture;                        // Р—Р°РіР»СѓС€РєР° РїСЂРѕРїР°РІС€РёС… С‚РµРєСЃС‚СѓСЂ.
+   std::unordered_set<std::string> reportedMissing;   // Р§С‚РѕР±С‹ РЅРµ СЃРїР°РјРёС‚СЊ РІ РєРѕРЅСЃРѕР»СЊ РєР°Р¶РґС‹Р№ РєР°РґСЂ.
 
 public:
    TextureManager();

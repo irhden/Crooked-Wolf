@@ -1,36 +1,36 @@
 #include "Crooked Wolf/entities/SheepSteering.h"
 
 sf::Vector2f SheepSteering::update(const SteerInput& input, const GameContext& ctx) {
-	steerInput = input;		// Сохраняем данные овцы. Дальше все функции берут их из steerInput.
+	steerInput = input;		// РЎРѕС…СЂР°РЅСЏРµРј РґР°РЅРЅС‹Рµ РѕРІС†С‹. Р”Р°Р»СЊС€Рµ РІСЃРµ С„СѓРЅРєС†РёРё Р±РµСЂСѓС‚ РёС… РёР· steerInput.
 	sf::Vector2f desiredDir = steerInput.desiredDir;
 
-	// Если желаемое направление в стену, убираем эту составляющую (овца скользит вдоль стены):
+	// Р•СЃР»Рё Р¶РµР»Р°РµРјРѕРµ РЅР°РїСЂР°РІР»РµРЅРёРµ РІ СЃС‚РµРЅСѓ, СѓР±РёСЂР°РµРј СЌС‚Сѓ СЃРѕСЃС‚Р°РІР»СЏСЋС‰СѓСЋ (РѕРІС†Р° СЃРєРѕР»СЊР·РёС‚ РІРґРѕР»СЊ СЃС‚РµРЅС‹):
 	sf::Vector2f wallPush = avoidWalls(ctx.windowSize);
 	if (wallPush.x != 0.f && desiredDir.x * wallPush.x < 0.f) desiredDir.x = 0.f;
 	if (wallPush.y != 0.f && desiredDir.y * wallPush.y < 0.f) desiredDir.y = 0.f;
 
-	// Нормализуем только ненулевой вектор:
+	// РќРѕСЂРјР°Р»РёР·СѓРµРј С‚РѕР»СЊРєРѕ РЅРµРЅСѓР»РµРІРѕР№ РІРµРєС‚РѕСЂ:
 	if (math::lengthVector(desiredDir) > 0.001f)
 		desiredDir = math::normalizeVector(desiredDir);
 
-	// Лучшее из 16 направлений:
+	// Р›СѓС‡С€РµРµ РёР· 16 РЅР°РїСЂР°РІР»РµРЅРёР№:
 	sf::Vector2f bestDir = chooseDirection(desiredDir, ctx);
 
-	// Плавно поворачиваем к нему:
+	// РџР»Р°РІРЅРѕ РїРѕРІРѕСЂР°С‡РёРІР°РµРј Рє РЅРµРјСѓ:
 	float t = std::min(1.f, params.turnSpeed * ctx.dt);
 	return math::turnToward(steerInput.currentDir, bestDir, t);
 }
 
 
 void SheepSteering::drawDebug(sf::RenderTarget& target) const {
-	if (debugBestIndex < 0) return;	// Данные есть только у активных овец.
+	if (debugBestIndex < 0) return;	// Р”Р°РЅРЅС‹Рµ РµСЃС‚СЊ С‚РѕР»СЊРєРѕ Сѓ Р°РєС‚РёРІРЅС‹С… РѕРІРµС†.
 
 	const sf::Vector2f pos = steerInput.pos;
 	const float radius = steerInput.radius;
 
-	// Масштаб: сколько пикселей на одну единицу оценки.
+	// РњР°СЃС€С‚Р°Р±: СЃРєРѕР»СЊРєРѕ РїРёРєСЃРµР»РµР№ РЅР° РѕРґРЅСѓ РµРґРёРЅРёС†Сѓ РѕС†РµРЅРєРё.
 	const float pixelsPerScore = radius * 2.f;
-	// Минимальная длина, чтобы совсем плохие направления тоже было видно.
+	// РњРёРЅРёРјР°Р»СЊРЅР°СЏ РґР»РёРЅР°, С‡С‚РѕР±С‹ СЃРѕРІСЃРµРј РїР»РѕС…РёРµ РЅР°РїСЂР°РІР»РµРЅРёСЏ С‚РѕР¶Рµ Р±С‹Р»Рѕ РІРёРґРЅРѕ.
 	const float minLen = radius * 0.5f;
 
 	for (int i = 0; i < DIR_COUNT; ++i) {
@@ -40,11 +40,11 @@ void SheepSteering::drawDebug(sf::RenderTarget& target) const {
 		float score = debugScores[i];
 		float len = std::max(minLen, std::abs(score) * pixelsPerScore);
 
-		// Красный - выбранное, зелёный - хорошее, синий - плохое:
+		// РљСЂР°СЃРЅС‹Р№ - РІС‹Р±СЂР°РЅРЅРѕРµ, Р·РµР»С‘РЅС‹Р№ - С…РѕСЂРѕС€РµРµ, СЃРёРЅРёР№ - РїР»РѕС…РѕРµ:
 		sf::Color color = (score >= 0.f) ? sf::Color::Green : sf::Color(80, 120, 255);
 		if (i == debugBestIndex) color = sf::Color::Red;
 
-		// Создаём линию (два вертекса):
+		// РЎРѕР·РґР°С‘Рј Р»РёРЅРёСЋ (РґРІР° РІРµСЂС‚РµРєСЃР°):
 		sf::Vertex line[] = {
 			sf::Vertex(pos, color),
 			sf::Vertex(pos + dir * len, color)
@@ -52,7 +52,7 @@ void SheepSteering::drawDebug(sf::RenderTarget& target) const {
 		target.draw(line, 2, sf::Lines);
 	}
 
-	// Белая линия: куда овца смотрит прямо сейчас.
+	// Р‘РµР»Р°СЏ Р»РёРЅРёСЏ: РєСѓРґР° РѕРІС†Р° СЃРјРѕС‚СЂРёС‚ РїСЂСЏРјРѕ СЃРµР№С‡Р°СЃ.
 	sf::Vertex cur[] = {
 		sf::Vertex(pos, sf::Color::White),
 		sf::Vertex(pos + steerInput.currentDir * (radius * 3.f), sf::Color::White)
@@ -65,8 +65,8 @@ sf::Vector2f SheepSteering::avoidWalls(const sf::Vector2u& windowSize) const {
 	sf::Vector2f pos = steerInput.pos;
 	float radius = steerInput.radius;
 
-	sf::Vector2f force{ 0.f, 0.f };	// Вектор силы (направления) от стен.
-	const float margin = radius * params.wallMarginK;	// Расстояние до стен.
+	sf::Vector2f force{ 0.f, 0.f };	// Р’РµРєС‚РѕСЂ СЃРёР»С‹ (РЅР°РїСЂР°РІР»РµРЅРёСЏ) РѕС‚ СЃС‚РµРЅ.
+	const float margin = radius * params.wallMarginK;	// Р Р°СЃСЃС‚РѕСЏРЅРёРµ РґРѕ СЃС‚РµРЅ.
 
 	if (pos.x < radius + margin)
 		force.x += 1.f;
@@ -86,15 +86,15 @@ sf::Vector2f SheepSteering::avoidWalls(const sf::Vector2u& windowSize) const {
 
 SheepSteering::SteerView SheepSteering::makeSteerView(const GameContext& context) {
 	SteerView v;
-	v.lookAhead = steerInput.radius * params.lookAheadK;					// Как далеко "смотрим".
-	v.wallMargin = steerInput.radius * params.wallMarginK;				// Зона неприятной близости к стене.
-	v.zone = v.lookAhead + steerInput.radius * 2.f;						// Дальность, на которой учитываем других овец.
+	v.lookAhead = steerInput.radius * params.lookAheadK;					// РљР°Рє РґР°Р»РµРєРѕ "СЃРјРѕС‚СЂРёРј".
+	v.wallMargin = steerInput.radius * params.wallMarginK;				// Р—РѕРЅР° РЅРµРїСЂРёСЏС‚РЅРѕР№ Р±Р»РёР·РѕСЃС‚Рё Рє СЃС‚РµРЅРµ.
+	v.zone = v.lookAhead + steerInput.radius * 2.f;						// Р”Р°Р»СЊРЅРѕСЃС‚СЊ, РЅР° РєРѕС‚РѕСЂРѕР№ СѓС‡РёС‚С‹РІР°РµРј РґСЂСѓРіРёС… РѕРІРµС†.
 
-	// Сохраняем текущее положение дел на арене, чтобы потом сравнить, стало ли хуже/лучше:
+	// РЎРѕС…СЂР°РЅСЏРµРј С‚РµРєСѓС‰РµРµ РїРѕР»РѕР¶РµРЅРёРµ РґРµР» РЅР° Р°СЂРµРЅРµ, С‡С‚РѕР±С‹ РїРѕС‚РѕРј СЃСЂР°РІРЅРёС‚СЊ, СЃС‚Р°Р»Рѕ Р»Рё С…СѓР¶Рµ/Р»СѓС‡С€Рµ:
 	v.pos = steerInput.pos;
-	v.playerDist = math::lengthVector(context.playerPosition - v.pos);		// Дистанция до игрока.
-	v.wallDanger = getWallDanger(v.pos, context.windowSize, v.wallMargin);	// Текущее значение опасности от стен.
-	v.isAngry = steerInput.isAngry;				// Флаг о наличии аттрибута.
+	v.playerDist = math::lengthVector(context.playerPosition - v.pos);		// Р”РёСЃС‚Р°РЅС†РёСЏ РґРѕ РёРіСЂРѕРєР°.
+	v.wallDanger = getWallDanger(v.pos, context.windowSize, v.wallMargin);	// РўРµРєСѓС‰РµРµ Р·РЅР°С‡РµРЅРёРµ РѕРїР°СЃРЅРѕСЃС‚Рё РѕС‚ СЃС‚РµРЅ.
+	v.isAngry = steerInput.isAngry;				// Р¤Р»Р°Рі Рѕ РЅР°Р»РёС‡РёРё Р°С‚С‚СЂРёР±СѓС‚Р°.
 
 	return v;
 }
@@ -103,51 +103,51 @@ SheepSteering::SteerView SheepSteering::makeSteerView(const GameContext& context
 sf::Vector2f SheepSteering::chooseDirection(const sf::Vector2f& desired, const GameContext& context) {
 	SteerView v = makeSteerView(context);
 
-	// Показатель лучшего найденного варианта:
-	float bestScore = -1e9f;							// Изначально показатель минимальный, дабы любой реальный вариант побил его.
-	sf::Vector2f best = steerInput.currentDir;	// Текущее направление.
-	int _bestIndex = -1;									// Для отладки: какое направление выбрано.
+	// РџРѕРєР°Р·Р°С‚РµР»СЊ Р»СѓС‡С€РµРіРѕ РЅР°Р№РґРµРЅРЅРѕРіРѕ РІР°СЂРёР°РЅС‚Р°:
+	float bestScore = -1e9f;							// РР·РЅР°С‡Р°Р»СЊРЅРѕ РїРѕРєР°Р·Р°С‚РµР»СЊ РјРёРЅРёРјР°Р»СЊРЅС‹Р№, РґР°Р±С‹ Р»СЋР±РѕР№ СЂРµР°Р»СЊРЅС‹Р№ РІР°СЂРёР°РЅС‚ РїРѕР±РёР» РµРіРѕ.
+	sf::Vector2f best = steerInput.currentDir;	// РўРµРєСѓС‰РµРµ РЅР°РїСЂР°РІР»РµРЅРёРµ.
+	int _bestIndex = -1;									// Р”Р»СЏ РѕС‚Р»Р°РґРєРё: РєР°РєРѕРµ РЅР°РїСЂР°РІР»РµРЅРёРµ РІС‹Р±СЂР°РЅРѕ.
 
-	// Оценка для каждого из N направлений (чтобы выбрать лучший):
+	// РћС†РµРЅРєР° РґР»СЏ РєР°Р¶РґРѕРіРѕ РёР· N РЅР°РїСЂР°РІР»РµРЅРёР№ (С‡С‚РѕР±С‹ РІС‹Р±СЂР°С‚СЊ Р»СѓС‡С€РёР№):
 	for (int i = 0; i < DIR_COUNT; ++i) {
-		float angle = i * math::TWO_PI / DIR_COUNT;	// Угол i-го направления (делим круг на N равных частей).
-		sf::Vector2f dir{ math::fromAngle(angle) };	// Превращаем угол в вектор направления длиной 1.
+		float angle = i * math::TWO_PI / DIR_COUNT;	// РЈРіРѕР» i-РіРѕ РЅР°РїСЂР°РІР»РµРЅРёСЏ (РґРµР»РёРј РєСЂСѓРі РЅР° N СЂР°РІРЅС‹С… С‡Р°СЃС‚РµР№).
+		sf::Vector2f dir{ math::fromAngle(angle) };	// РџСЂРµРІСЂР°С‰Р°РµРј СѓРіРѕР» РІ РІРµРєС‚РѕСЂ РЅР°РїСЂР°РІР»РµРЅРёСЏ РґР»РёРЅРѕР№ 1.
 
-		// Точка, в которую мы попадём, если пойдём в этом направлении:
+		// РўРѕС‡РєР°, РІ РєРѕС‚РѕСЂСѓСЋ РјС‹ РїРѕРїР°РґС‘Рј, РµСЃР»Рё РїРѕР№РґС‘Рј РІ СЌС‚РѕРј РЅР°РїСЂР°РІР»РµРЅРёРё:
 		sf::Vector2f point = v.pos + dir * v.lookAhead;
 
-		// Подсчёт весов и штрафов для всех направлений:
+		// РџРѕРґСЃС‡С‘С‚ РІРµСЃРѕРІ Рё С€С‚СЂР°С„РѕРІ РґР»СЏ РІСЃРµС… РЅР°РїСЂР°РІР»РµРЅРёР№:
 		float score = 0.f;
 		score += scorePlayer(dir, point, v, context);
 		score += scoreWalls(point, v, context);
 		score += scoreSheep(dir, v, context);
 		score += math::dotProduct(dir, desired) * params.desiredWeight;
-		// Инерция, чтобы не метаться между равными вариантами:
+		// РРЅРµСЂС†РёСЏ, С‡С‚РѕР±С‹ РЅРµ РјРµС‚Р°С‚СЊСЃСЏ РјРµР¶РґСѓ СЂР°РІРЅС‹РјРё РІР°СЂРёР°РЅС‚Р°РјРё:
 		score += math::dotProduct(dir, steerInput.currentDir) * params.inertiaWeight;
-		debugScores[i] = score;		// Для отладки.
+		debugScores[i] = score;		// Р”Р»СЏ РѕС‚Р»Р°РґРєРё.
 
-		// Сохраняем текущий лучший вариант направления:
+		// РЎРѕС…СЂР°РЅСЏРµРј С‚РµРєСѓС‰РёР№ Р»СѓС‡С€РёР№ РІР°СЂРёР°РЅС‚ РЅР°РїСЂР°РІР»РµРЅРёСЏ:
 		if (score > bestScore) {
 			bestScore = score;
 			best = dir;
-			_bestIndex = i;			// Для отладки.
+			_bestIndex = i;			// Р”Р»СЏ РѕС‚Р»Р°РґРєРё.
 		}
 	}
 
-	debugBestIndex = _bestIndex;	// Для отладки.
+	debugBestIndex = _bestIndex;	// Р”Р»СЏ РѕС‚Р»Р°РґРєРё.
 	return best;
 }
 
 
 float SheepSteering::getWallDanger(const sf::Vector2f& point, const sf::Vector2u& windowSize, const float wallMargin) const {
-	const float border = steerInput.radius + wallMargin;	// Расстояние от стены, где начинается опасная зона.
-	float danger = 0.f;	// Показатель опасности.
+	const float border = steerInput.radius + wallMargin;	// Р Р°СЃСЃС‚РѕСЏРЅРёРµ РѕС‚ СЃС‚РµРЅС‹, РіРґРµ РЅР°С‡РёРЅР°РµС‚СЃСЏ РѕРїР°СЃРЅР°СЏ Р·РѕРЅР°.
+	float danger = 0.f;	// РџРѕРєР°Р·Р°С‚РµР»СЊ РѕРїР°СЃРЅРѕСЃС‚Рё.
 
-	// Левая и правая стены:
+	// Р›РµРІР°СЏ Рё РїСЂР°РІР°СЏ СЃС‚РµРЅС‹:
 	danger += std::max(0.f, border - point.x);
 	danger += std::max(0.f, point.x - (windowSize.x - border));
 
-	// Верхняя и нижняя стены:
+	// Р’РµСЂС…РЅСЏСЏ Рё РЅРёР¶РЅСЏСЏ СЃС‚РµРЅС‹:
 	danger += std::max(0.f, border - point.y);
 	danger += std::max(0.f, point.y - (windowSize.y - border));
 
@@ -156,16 +156,16 @@ float SheepSteering::getWallDanger(const sf::Vector2f& point, const sf::Vector2u
 
 
 float SheepSteering::scorePlayer(const sf::Vector2f& dir, const sf::Vector2f& point, const SteerView& v, const GameContext& ctx) {
-	// Насколько это направление отдаляет от игрока (для Angry приближает):
+	// РќР°СЃРєРѕР»СЊРєРѕ СЌС‚Рѕ РЅР°РїСЂР°РІР»РµРЅРёРµ РѕС‚РґР°Р»СЏРµС‚ РѕС‚ РёРіСЂРѕРєР° (РґР»СЏ Angry РїСЂРёР±Р»РёР¶Р°РµС‚):
 	float gain = (math::lengthVector(ctx.playerPosition - point) - v.playerDist) / v.lookAhead;
-	if (v.isAngry) gain = -gain;				// Инверсия для злой овцы.
+	if (v.isAngry) gain = -gain;				// РРЅРІРµСЂСЃРёСЏ РґР»СЏ Р·Р»РѕР№ РѕРІС†С‹.
 	float score = gain * params.fleeWeight;
 
-	// Игрок как препятствие, штраф за путь "через" него (злой овце не нужен):
+	// РРіСЂРѕРє РєР°Рє РїСЂРµРїСЏС‚СЃС‚РІРёРµ, С€С‚СЂР°С„ Р·Р° РїСѓС‚СЊ "С‡РµСЂРµР·" РЅРµРіРѕ (Р·Р»РѕР№ РѕРІС†Рµ РЅРµ РЅСѓР¶РµРЅ):
 	if (!v.isAngry && v.playerDist > 0.001f && v.playerDist < v.zone) {
 		float facing = math::dotProduct(dir, (ctx.playerPosition - v.pos) / v.playerDist);
 
-		// Если (>0), то игрок на пути, штрафуем (чем ближе, тем сильнее):
+		// Р•СЃР»Рё (>0), С‚Рѕ РёРіСЂРѕРє РЅР° РїСѓС‚Рё, С€С‚СЂР°С„СѓРµРј (С‡РµРј Р±Р»РёР¶Рµ, С‚РµРј СЃРёР»СЊРЅРµРµ):
 		if (facing > 0.f) {
 			score -= facing * (1.f - v.playerDist / v.zone) * params.playerWeight;
 		}
@@ -176,9 +176,9 @@ float SheepSteering::scorePlayer(const sf::Vector2f& dir, const sf::Vector2f& po
 
 
 float SheepSteering::scoreWalls(const sf::Vector2f& point, const SteerView& v, const GameContext& ctx) {
-	// Штраф только за ПРИБЛИЖЕНИЕ к стене (скольжение вдоль стены не штрафуется):
+	// РЁС‚СЂР°С„ С‚РѕР»СЊРєРѕ Р·Р° РџР РР‘Р›РР–Р•РќРР• Рє СЃС‚РµРЅРµ (СЃРєРѕР»СЊР¶РµРЅРёРµ РІРґРѕР»СЊ СЃС‚РµРЅС‹ РЅРµ С€С‚СЂР°С„СѓРµС‚СЃСЏ):
 	float delta = (getWallDanger(point, ctx.windowSize, v.wallMargin) - v.wallDanger) / v.wallMargin;
-	delta = std::max(delta, 0.f);		// Бонус за отход от стены ограничен.
+	delta = std::max(delta, 0.f);		// Р‘РѕРЅСѓСЃ Р·Р° РѕС‚С…РѕРґ РѕС‚ СЃС‚РµРЅС‹ РѕРіСЂР°РЅРёС‡РµРЅ.
 
 	return -delta * params.wallWeight;
 }
@@ -187,16 +187,16 @@ float SheepSteering::scoreWalls(const sf::Vector2f& point, const SteerView& v, c
 float SheepSteering::scoreSheep(const sf::Vector2f& dir, const SteerView& v, const GameContext& ctx) {
 	float score = 0.f;
 
-	// Штраф за других овец на этом пути:
+	// РЁС‚СЂР°С„ Р·Р° РґСЂСѓРіРёС… РѕРІРµС† РЅР° СЌС‚РѕРј РїСѓС‚Рё:
 	for (const auto& other : ctx.sheepPositions) {
 		sf::Vector2f toOther = other - v.pos;
 		float dist = math::lengthVector(toOther);
 
-		// Саму себя (dist ~ 0) и слишком далёких овец пропускаем:
+		// РЎР°РјСѓ СЃРµР±СЏ (dist ~ 0) Рё СЃР»РёС€РєРѕРј РґР°Р»С‘РєРёС… РѕРІРµС† РїСЂРѕРїСѓСЃРєР°РµРј:
 		if (dist < 0.001f || dist > v.zone) continue;
 
-		float facing = math::dotProduct(dir, toOther / dist);	// 1 - овца прямо по курсу, 0 - сбоку, <0 - позади.
-		// Если (>0), то овца на пути, штрафуем (чем ближе, тем сильнее):
+		float facing = math::dotProduct(dir, toOther / dist);	// 1 - РѕРІС†Р° РїСЂСЏРјРѕ РїРѕ РєСѓСЂСЃСѓ, 0 - СЃР±РѕРєСѓ, <0 - РїРѕР·Р°РґРё.
+		// Р•СЃР»Рё (>0), С‚Рѕ РѕРІС†Р° РЅР° РїСѓС‚Рё, С€С‚СЂР°С„СѓРµРј (С‡РµРј Р±Р»РёР¶Рµ, С‚РµРј СЃРёР»СЊРЅРµРµ):
 		if (facing > 0.f) {
 			score -= facing * (1.f - dist / v.zone) * params.sheepWeight;
 		}
