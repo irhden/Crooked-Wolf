@@ -1,0 +1,38 @@
+Crooked Wolf License
+
+This repository has two parts with different terms.
+
+1. ARTWORK: NOT covered by the MIT License
+
+All images in the "assets/" and "docs/" folders (sprites, backgrounds and
+screenshots of the game) are Copyright (c) 2026 Misha.
+All rights reserved. You may not copy, modify, redistribute or use them in
+other projects without the artist's written permission. You may keep them as
+part of an unmodified copy of this game for personal, non-commercial play.
+
+Third-party files (such as fonts in "assets/fonts/") are not covered by this
+file and remain under their own licenses.
+
+2. SOURCE CODE: MIT License
+
+The following applies to the source code and build files only.
+
+Copyright (c) 2026 irhden
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -78,5 +78,11 @@ The game will be in `build/Release`.
 ![Debug view: sheep steering](docs/debug01.png)
 
 ## Credits
+
 - Art: [Misha](https://t.me/mi1sha0) 
 - Built with [SFML](https://www.sfml-dev.org/)
+
+## License
+
+Source code is available under the MIT License. Artwork is **not** included:
+all rights reserved. See [LICENSE](LICENSE) for details.
